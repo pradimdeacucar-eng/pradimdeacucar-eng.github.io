@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prado em Documento — MVP</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0f14;--card:#151d27;--text:#f3f6fa;--muted:#aeb9c6;--accent:#e63946;--blue:#4cc9f0;--line:#2a3645}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at top right,#17324a,var(--bg) 55%);color:var(--text)}
+header{padding:28px 18px 10px;max-width:1100px;margin:auto}h1{font-size:clamp(2rem,6vw,4rem);margin:0;line-height:1}h1 span{color:var(--accent)}
+.sub{color:var(--muted);max-width:760px;font-size:1.05rem}.tools{max-width:1100px;margin:18px auto;padding:0 18px;display:grid;gap:12px}
+input,select{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#0f1620;color:var(--text);font-size:1rem}
+.filters{display:flex;gap:8px;flex-wrap:wrap}button{border:1px solid var(--line);background:#101923;color:var(--text);padding:9px 13px;border-radius:999px;cursor:pointer}button.active{background:var(--accent);border-color:var(--accent)}
+main{max-width:1100px;margin:auto;padding:8px 18px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:linear-gradient(180deg,#182331,var(--card));border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 40px #0006}
+.tag{display:inline-block;color:#fff;background:#24344a;border:1px solid var(--line);padding:4px 9px;border-radius:999px;font-size:.8rem;margin-bottom:12px}
+h2{margin:0 0 10px;font-size:1.35rem;line-height:1.2}.meta{color:var(--blue);font-weight:650;margin-bottom:12px}.resumo{font-size:1.02rem;line-height:1.55}
+dl{display:grid;gap:10px;margin:16px 0}dt{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}dd{margin:2px 0 0;line-height:1.45}
+a{color:#8be3ff;font-weight:700}.empty{grid-column:1/-1;color:var(--muted);text-align:center;padding:40px}
+footer{max-width:1100px;margin:auto;padding:0 18px 36px;color:var(--muted);line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+<h1>Prado <span>em Documento</span></h1>
+<p class="sub">Documento público traduzido em linguagem simples: o que foi provado, o que falta e qual é o risco. Sem acusação sem prova.</p>
+</header>
+<section class="tools">
+<input id="busca" type="search" placeholder="Buscar por contrato, dívida, MCMV, Câmara, Natal...">
+<div class="filters" id="filtros"></div>
+</section>
+<main id="lista"></main>
+<footer>Regra da casa: fato provado, lacuna e risco são coisas diferentes. Link oficial ou número do documento sempre que houver. Correção pública quando errar.</footer>
+<script>
+const itens=[
+{categoria:"Contratos",titulo:"Contrato de R$ 12,18 milhões aparece vigente na Prefeitura, mas excluído no PNCP",data:"19/02/2026; conferência em 18/12/2026",orgao:"Prefeitura de Prado / Secretaria de Administração",numero:"Contrato nº 114/2026 · INEX004/2026 · PA010/2026",resumo:"A Prefeitura contratou escritório para recuperar receitas federais, pagando 20% do valor recuperado ou economizado. O extrato foi publicado, depois a publicação foi tornada sem efeito. Em dezembro, o portal municipal mostrava o contrato vigente, enquanto o PNCP mostrava contratação e contrato excluídos.",fato:"Extrato no Diário edição 3.094, página 3; aviso na edição 3.127, página 35; valor global de R$ 12.180.931,28; nenhum pagamento localizado até 18/12/2026.",lacuna:"Processo PA010/2026 integral, parecer jurídico, memória de cálculo, justificativa dos 20% e motivo da exclusão no PNCP.",risco:"Pagar percentual alto sem base pública clara ou executar contrato com publicidade nacional quebrada.",link:"https://lai.acessoinformacao.com.br/entidades/ba/prado/dados-abertos",linkTexto:"Dados abertos oficiais da Prefeitura"},
+{categoria:"Dinheiro público",titulo:"Dívida previdenciária parcelada de Prado soma R$ 29,44 milhões",data:"2º quadrimestre de 2026",orgao:"Prefeitura de Prado / Tesouro Nacional",numero:"RGF Anexo 02 · 2º quadrimestre de 2026",resumo:"O relatório fiscal mostra R$ 29.447.106,30 de parcelamento de contribuições previdenciárias. Isso é quase toda a dívida consolidada do município. O número existe; a explicação completa de origem, parcelas e composição ainda não apareceu em documento público localizado.",fato:"Saldo de R$ 29.447.106,30 no RGF; divergência antiga entre RGF e DCA de R$ 20.313.632,24 sem nota explicativa pública localizada.",lacuna:"Termo de parcelamento, lei autorizativa, parcelas pagas e vencidas, separação entre parte patronal e parte retida do servidor.",risco:"Comprometer caixa futuro e esconder se houve desconto de servidor sem repasse. Isso ainda não está provado.",link:"https://lai.acessoinformacao.com.br/entidades/ba/prado/dados-abertos",linkTexto:"Dados abertos oficiais da Prefeitura"},
+{categoria:"Moradia",titulo:"50 casas do MCMV no São João/Green Ville sem matrícula apresentada à Caixa",data:"Termo de 17/12/2024; parecer Caixa em 01/12/2025",orgao:"Prefeitura de Prado / Caixa / Ministério das Cidades",numero:"Termo 970487/2024 · Operação Caixa 1099060-06 · Contrato nº 186/2026",resumo:"O projeto prevê 50 casas. A Caixa aceitou declaração de posse, sem certidão do registro do imóvel marcada no parecer. Moradores relatam posses e casas no entorno. A defesa registrada é simples: casa sim, atropelo não; antes, matrícula, mapa das posses e cadastro das famílias.",fato:"Termo de R$ 6,5 milhões; contrato de obra de R$ 6.280.094,44; nenhum ato oficial de embargo ou suspensão localizado.",lacuna:"Matrícula do terreno, mapa de sobreposição com posses, cadastro oficial das famílias e processo de execução da obra.",risco:"Obra avançar sobre área ocupada sem solução escrita para quem já vive ou possui lote no local.",link:"https://sic.acessoinformacao.com.br/ba/prado/pedidos/consultar",linkTexto:"Consultar e-SIC da Prefeitura"},
+{categoria:"Câmara",titulo:"Câmara tem sessões até dezembro, mas atas públicas só até 25 de agosto",data:"Conferência em 17/12/2026",orgao:"Câmara Municipal de Prado",numero:"Sessões de 2025–2026 · Regimento Interno de 88 páginas",resumo:"O portal mostra sessões até 01/12/2026, mas atas vinculadas só até 25/08/2026. O Regimento Interno foi publicado invertido. Sem ata, o cidadão não confere direito quem votou, o que foi decidido e o que virou compromisso escrito.",fato:"Atas só até 25/08/2026 na conferência; Regimento Interno invertido; protocolos sem resposta exibida no levantamento de dezembro.",lacuna:"Atas restantes, resultado oficial da eleição da Mesa 2027–2028 e respostas completas aos protocolos.",risco:"Transparência virar vitrine: sessão acontece, mas a prova pública da decisão não aparece.",link:"https://www.camaraprado.ba.gov.br",linkTexto:"Portal oficial da Câmara"},
+{categoria:"Fiscalização",titulo:"Ornamentação de Natal: montagem divulgada, contrato específico não localizado",data:"Dezembro de 2026",orgao:"Prefeitura de Prado / Secretaria Municipal de Turismo, Cultura e Esporte",numero:"Portaria nº 002/2025 · Portaria nº 005/2026",resumo:"Perfis ligados à montagem divulgaram árvore, casinha e ornamentação da praça. Na busca documental, não apareceu contrato, dispensa, ata, parceria ou doação específica para a ornamentação de 2026. Também há designações de fiscal da secretaria que se sobrepõem no papel.",fato:"Divulgação pública da montagem; designações oficiais de fiscal em 2025 e 2026; nenhum instrumento específico localizado até 17/12/2026.",lacuna:"Quem contratou, quem executou, quem fiscalizou, quem recebeu o serviço e se houve pagamento.",risco:"Conflito potencial se quem executa também fiscaliza ou recebe o próprio serviço. Irregularidade não está provada.",link:"https://lai.acessoinformacao.com.br/entidades/ba/prado/dados-abertos",linkTexto:"Dados abertos oficiais da Prefeitura"}
+];
+const lista=document.getElementById('lista'),busca=document.getElementById('busca'),filtros=document.getElementById('filtros');
+let categoria='Todos';
+['Todos',...new Set(itens.map(i=>i.categoria))].forEach(c=>{const b=document.createElement('button');b.textContent=c;if(c==='Todos')b.classList.add('active');b.onclick=()=>{categoria=c;document.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));render()};filtros.appendChild(b)});
+function render(){const q=busca.value.toLowerCase();const visiveis=itens.filter(i=>(categoria==='Todos'||i.categoria===categoria)&&Object.values(i).join(' ').toLowerCase().includes(q));
+lista.innerHTML=visiveis.length?visiveis.map(i=>`<article class="card"><span class="tag">${i.categoria}</span><h2>${i.titulo}</h2><div class="meta">${i.data}<br>${i.orgao}<br>${i.numero}</div><p class="resumo">${i.resumo}</p><dl><div><dt>Fato provado</dt><dd>${i.fato}</dd></div><div><dt>Lacuna</dt><dd>${i.lacuna}</dd></div><div><dt>Risco</dt><dd>${i.risco}</dd></div></dl><a href="${i.link}" target="_blank" rel="noopener">${i.linkTexto} ↗</a></article>`).join(''):'<p class="empty">Nenhum documento encontrado nessa busca.</p>'}
+busca.addEventListener('input',render);render();
+</script>
+</body>
+</html>
