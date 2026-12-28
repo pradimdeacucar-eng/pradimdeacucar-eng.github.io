@@ -29,6 +29,7 @@ h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.02;font-weight:950}
 label{display:block;font-weight:850;margin:16px 0 7px}
 input,select,textarea{width:100%;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:13px 15px;background:rgba(5,7,12,.65);color:#fff}
 textarea{min-height:96px;resize:vertical}
+.pw-wrap{position:relative}.pw-wrap input{padding-right:52px}.pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;border-radius:999px;width:40px;height:40px;cursor:pointer;font-size:1.05rem;line-height:1}.pw-eye:hover{border-color:var(--cyan)}
 .hint{font-size:.9rem;color:var(--muted);margin-top:7px;line-height:1.45}
 .notice{border-radius:16px;padding:14px 16px;margin-top:16px;line-height:1.5;display:none}
 .notice.show{display:block}.notice.warn{background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.5);color:#ffe9bd}
@@ -91,11 +92,25 @@ footer{color:var(--dim);font-size:.9rem;padding:0 0 42px}
       <label for="email">E-mail</label>
       <input id="email" type="email" autocomplete="username" required placeholder="seu e-mail de admin">
       <label for="password">Senha</label>
-      <input id="password" type="password" autocomplete="current-password" required placeholder="senha do Supabase Auth">
+      <div class="pw-wrap"><input id="password" type="password" autocomplete="current-password" required placeholder="senha do Supabase Auth"><button class="pw-eye" type="button" data-eye="password" aria-label="Mostrar senha" title="Mostrar/ocultar senha">👁</button></div>
       <div class="actions"><button class="btn btn-red" id="loginBtn" type="submit">Entrar no painel</button></div>
     </form>
     <div class="notice" id="loginNotice" role="status" aria-live="polite"></div>
     <p class="hint">Primeiro acesso: criar o usuário em Supabase → Authentication → Users, desligar cadastro público e rodar o SQL de admin. Sem isso, o login pode até entrar, mas a lista fica bloqueada pelas políticas.</p>
+  </section>
+
+  <section class="card login" id="recoveryCard" aria-labelledby="recoveryTitle" hidden>
+    <h2 id="recoveryTitle">Definir nova senha do admin</h2>
+    <p class="hint">Você abriu o link de recuperação/convite do Supabase. Digite a senha que quer usar no painel admin — pode ser a mesma senha que você usa no Supabase. Ela vai só para o Supabase Auth; não fica no código do site.</p>
+    <form id="recoveryForm">
+      <label for="newPassword">Nova senha</label>
+      <div class="pw-wrap"><input id="newPassword" type="password" autocomplete="new-password" required minlength="6" placeholder="digite a nova senha"><button class="pw-eye" type="button" data-eye="newPassword" aria-label="Mostrar senha" title="Mostrar/ocultar senha">👁</button></div>
+      <label for="confirmPassword">Confirmar nova senha</label>
+      <div class="pw-wrap"><input id="confirmPassword" type="password" autocomplete="new-password" required minlength="6" placeholder="repita a nova senha"><button class="pw-eye" type="button" data-eye="confirmPassword" aria-label="Mostrar senha" title="Mostrar/ocultar senha">👁</button></div>
+      <p class="hint">Toque no olho 👁 para conferir o que digitou antes de salvar.</p>
+      <div class="actions"><button class="btn btn-red" id="recoveryBtn" type="submit">Salvar senha e entrar no painel</button></div>
+    </form>
+    <div class="notice" id="recoveryNotice" role="status" aria-live="polite"></div>
   </section>
 
   <section id="panel" hidden>
@@ -145,7 +160,7 @@ var SUPABASE_URL='https://linlexssiuckrltmupku.supabase.co';
 var SUPABASE_PUBLISHABLE_KEY='sb_publishable_t-X0MxOUW7GvxYfSep957A_jOhynqm_';
 var BUCKET='midias-demandas';
 var SESSION_KEY='pradoLegisAdminSession';
-var demandas=[],movimentacoes=[],selecionada=null,signedCache={};
+var demandas=[],movimentacoes=[],selecionada=null,signedCache={},recoverySession=null;
 
 function $(id){return document.getElementById(id)}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -228,7 +243,8 @@ async function login(email,password){
 }
 function showPanel(){
   var s=session();
-  $('loginCard').hidden=!!s;$('panel').hidden=!s;$('logout').hidden=!s;
+  $('recoveryCard').hidden=!recoverySession;
+  $('loginCard').hidden=!!s||!!recoverySession;$('panel').hidden=!s||!!recoverySession;$('logout').hidden=!s||!!recoverySession;
   $('sessionInfo').textContent=s&&s.user&&s.user.email?('Admin: '+s.user.email):'';
 }
 async function loadAll(){
@@ -464,6 +480,72 @@ async function saveDemand(ev){
     var b=$('saveBtn');if(b){b.disabled=false;b.textContent='Salvar atualização'}
   }
 }
+
+function parseAuthHash(){
+  var raw=(location.hash||'').replace(/^#/,'');
+  if(!raw)return null;
+  var q=new URLSearchParams(raw);
+  var type=q.get('type'),err=q.get('error_description')||q.get('error');
+  if(err&&(type==='recovery'||q.get('error_code'))){
+    return {error:decodeURIComponent(String(err).replace(/\+/g,' '))};
+  }
+  if((type==='recovery'||type==='invite'||type==='signup')&&q.get('access_token')){
+    return {
+      access_token:q.get('access_token'),
+      refresh_token:q.get('refresh_token')||'',
+      token_type:q.get('token_type')||'bearer',
+      expires_in:Number(q.get('expires_in')||3600),
+      type:type
+    };
+  }
+  return null;
+}
+async function updatePassword(accessToken,password){
+  var r=await fetch(SUPABASE_URL+'/auth/v1/user',{
+    method:'PUT',
+    headers:{'apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+accessToken,'Content-Type':'application/json'},
+    body:JSON.stringify({password:password})
+  });
+  var data=await r.json().catch(function(){return {}});
+  if(!r.ok)throw new Error(data.error_description||data.msg||data.message||('atualizar senha HTTP '+r.status));
+  return data;
+}
+document.querySelectorAll('[data-eye]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var input=$(btn.dataset.eye);if(!input)return;
+    var mostrar=input.type==='password';
+    input.type=mostrar?'text':'password';
+    btn.textContent=mostrar?'🙈':'👁';
+    btn.setAttribute('aria-label',mostrar?'Ocultar senha':'Mostrar senha');
+    input.focus();
+  });
+});
+$('recoveryForm').addEventListener('submit',async function(ev){
+  ev.preventDefault();
+  if(!recoverySession)return;
+  var btn=$('recoveryBtn'),note=$('recoveryNotice');
+  var pw=$('newPassword').value,pw2=$('confirmPassword').value;
+  clearNotice(note);
+  if(pw.length<6){notice(note,'<strong>Senha curta:</strong> use pelo menos 6 caracteres.','err');return}
+  if(pw!==pw2){notice(note,'<strong>As senhas não conferem.</strong> Toque no olho 👁 e confira a digitação nos dois campos.','err');return}
+  btn.disabled=true;btn.textContent='Salvando senha…';
+  try{
+    var user=await updatePassword(recoverySession.access_token,pw);
+    saveSession({
+      access_token:recoverySession.access_token,
+      refresh_token:recoverySession.refresh_token,
+      token_type:recoverySession.token_type,
+      expires_in:recoverySession.expires_in,
+      user:user
+    });
+    $('newPassword').value='';$('confirmPassword').value='';
+    recoverySession=null;
+    history.replaceState(null,'',location.pathname+location.search);
+    showPanel();await loadAll();
+  }catch(e){
+    notice(note,'<strong>Não salvou a senha:</strong> '+esc(e.message||e)+'<br>Se o link venceu (60 minutos), peça um novo e-mail de recuperação e abra o link mais recente.','err');
+  }finally{btn.disabled=false;btn.textContent='Salvar senha e entrar no painel'}
+});
 $('loginForm').addEventListener('submit',async function(ev){
   ev.preventDefault();
   var btn=$('loginBtn');btn.disabled=true;btn.textContent='Entrando…';clearNotice($('loginNotice'));
@@ -484,8 +566,18 @@ $('recarregar').addEventListener('click',loadAll);
 ['periodo','filtroStatus','busca'].forEach(function(id){
   $(id).addEventListener('input',render);$(id).addEventListener('change',render);
 });
-showPanel();
-if(session())loadAll();
+var authHash=parseAuthHash();
+if(authHash&&authHash.error){
+  showPanel();
+  notice($('loginNotice'),'<strong>Link de recuperação inválido ou vencido:</strong> '+esc(authHash.error)+'<br>Peça um novo e-mail de recuperação e abra o link mais recente.','err');
+  history.replaceState(null,'',location.pathname+location.search);
+}else if(authHash){
+  recoverySession=authHash;
+  showPanel();
+}else{
+  showPanel();
+  if(session())loadAll();
+}
 })();
 </script>
 </body>
