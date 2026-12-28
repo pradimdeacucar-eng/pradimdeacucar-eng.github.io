@@ -281,7 +281,7 @@ footer b{color:var(--muted)}
 <nav><div class="wrap">
   <a class="logo" href="#"><svg class="md-logo" viewBox="0 0 96 96" role="img" aria-label="Logo MD"><defs><linearGradient id="mdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#37e0ff"/><stop offset=".55" stop-color="#2ea8ff"/><stop offset="1" stop-color="#ff2e4d"/></linearGradient></defs><rect x="4" y="4" width="88" height="88" rx="24" fill="#061c33" stroke="url(#mdg)" stroke-width="4"/><path d="M18 68V28l14 22 14-22v40" fill="none" stroke="url(#mdg)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 28h10c13 0 20 8 20 20S77 68 64 68H54z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><circle cx="48" cy="18" r="4" fill="#2ee6a8"/></svg><span>Prado Legis <em>+ Prado em Documento</em></span></a>
   <div class="links">
-    <a href="#registrar">Demanda</a><a href="#gabinete">Gabinete</a><a href="#documentos">Documentos</a><a href="#protocoladas">Protocoladas</a><a href="#metodo">Método</a>
+    <a href="#registrar">Demanda</a><a href="#gabinete">Gabinete</a><a href="#documentos">Documentos</a><a href="#protocoladas">Protocoladas</a><a href="#metodo">Método</a><a href="admin.html">Admin</a>
   </div>
   <a class="cta" href="#registrar">Registrar demanda</a>
 </div></nav>
@@ -495,7 +495,7 @@ document.getElementById('lote1').innerHTML=lote1.map((x,i)=>{const cor=/vencid|i
 window.abrirPautaLote=function(i){const x=lote1[i];abrirPauta(`<span class="tag">Pauta protocolada</span><h2 id="pautaTitulo">${x[0]}</h2><div class="meta"><span>🔢 ${x[1]}</span></div><p class="resumo" style="margin-top:16px">${x[2]}</p><p class="hint">Autuação não é mérito, acuse não é juntada e “não localizado” não prova inexistência. CPF, identidade e documento sensível não são publicados aqui.</p>${protocolosHtml(i)}<div class="hero-actions"><a class="btn btn-red" href="${x[3]}" target="_blank" rel="noopener">Abrir fonte oficial da pauta ↗</a></div>`)};
 </script>
 <footer><div class="wrap">
-  <span><b>Prado Legis + Prado em Documento</b> · Prado/BA</span>
+  <span><b>Prado Legis + Prado em Documento</b> · Prado/BA · <a href="admin.html">Painel admin (login)</a></span>
   <span>Prévia de compartilhamento: Igreja Matriz de Nossa Senhora da Purificação — <a href="https://commons.wikimedia.org/wiki/File:Cristo_com_Igreja_Matriz_de_Nossa_Senhora_da_Purifica%C3%A7%C3%A3o_ao_fundo,_Prado_BA.JPG" target="_blank" rel="noopener">Foto: HVL / Wikimedia Commons, CC BY 4.0</a></span>
 </div></footer>
 

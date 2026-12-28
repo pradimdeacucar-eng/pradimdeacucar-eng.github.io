@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin — Prado Legis + Prado em Documento</title>
+<link rel="icon" href="prado-legis/icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#05070c;--panel:#0d1422;--panel2:#111a2c;--text:#f5f7fb;--muted:#a7b3c4;--dim:#71809a;--red:#ff2e4d;--blue:#2ea8ff;--cyan:#37e0ff;--amber:#ffb020;--green:#2ee6a8;--line:rgba(255,255,255,.1);--font:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html,body{max-width:100%;overflow-x:hidden}
+body{font-family:var(--font);background:radial-gradient(900px 520px at 85% -10%,rgba(46,168,255,.25),transparent 60%),radial-gradient(800px 520px at -10% 18%,rgba(255,46,77,.2),transparent 60%),var(--bg);color:var(--text);line-height:1.5;min-height:100vh}
+a{color:var(--cyan)}button,input,select,textarea{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(5,7,12,.9);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.logo{font-weight:950;text-decoration:none;color:#fff}.logo em{font-style:normal;color:var(--red)}
+nav .spacer{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;text-decoration:none;font-weight:850;padding:11px 18px;border-radius:999px;cursor:pointer}
+.btn:hover{border-color:var(--cyan)}.btn:disabled{opacity:.55;cursor:wait}
+.btn-red{background:linear-gradient(90deg,var(--red),#ff6b35);border-color:transparent}
+.btn-blue{background:linear-gradient(90deg,var(--cyan),var(--blue));color:#02131f;border-color:transparent}
+main{padding:30px 0 60px}
+.kicker{font-size:.78rem;font-weight:850;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.02;font-weight:950}
+.sub{color:var(--muted);max-width:760px;margin-top:10px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:24px;padding:24px;margin-top:20px;min-width:0}
+.login{max-width:520px;margin:26px auto 0}
+label{display:block;font-weight:850;margin:16px 0 7px}
+input,select,textarea{width:100%;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:13px 15px;background:rgba(5,7,12,.65);color:#fff}
+textarea{min-height:96px;resize:vertical}
+.hint{font-size:.9rem;color:var(--muted);margin-top:7px;line-height:1.45}
+.notice{border-radius:16px;padding:14px 16px;margin-top:16px;line-height:1.5;display:none}
+.notice.show{display:block}.notice.warn{background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.5);color:#ffe9bd}
+.notice.err{background:rgba(255,46,77,.13);border:1px solid rgba(255,46,77,.55);color:#ffd7de}
+.notice.ok{background:rgba(46,230,168,.12);border:1px solid rgba(46,230,168,.5);color:#d6fff0}
+[hidden]{display:none!important}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin-top:22px}
+.stat{border:1px solid var(--line);border-radius:18px;padding:17px;background:rgba(255,255,255,.03)}
+.stat b{font-size:1.9rem;display:block;line-height:1}.stat span{color:var(--muted);font-size:.88rem}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;align-items:end}
+.filters label{margin-top:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;align-items:start;margin-top:18px}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.list{display:grid;gap:12px}
+.item{width:100%;text-align:left;border:1px solid var(--line);border-radius:18px;padding:16px;background:rgba(255,255,255,.03);color:#fff;cursor:pointer;min-width:0}
+.item:hover,.item.active{border-color:var(--cyan)}
+.item .top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.code{font-weight:950;overflow-wrap:anywhere}
+.badge{display:inline-flex;border-radius:999px;padding:4px 10px;font-size:.76rem;font-weight:900;border:1px solid var(--line);background:rgba(255,255,255,.06)}
+.badge.green{color:var(--green);border-color:rgba(46,230,168,.55)}.badge.amber{color:var(--amber);border-color:rgba(255,176,32,.55)}
+.badge.red{color:#ff8296;border-color:rgba(255,46,77,.6)}.badge.blue{color:var(--cyan);border-color:rgba(55,224,255,.55)}
+.item p{color:#d7dee9;margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.meta span{font-size:.8rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px;overflow-wrap:anywhere}
+.empty{text-align:center;color:var(--muted);padding:42px 18px;border:1px dashed var(--line);border-radius:18px}
+.detail h2{font-size:1.55rem;line-height:1.15;overflow-wrap:anywhere}
+.desc{white-space:pre-wrap;overflow-wrap:anywhere;color:#d7dee9;margin-top:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.check{display:flex;gap:10px;align-items:center;margin-top:18px;font-weight:800}.check input{width:auto}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:14px}
+.media{border:1px solid var(--line);border-radius:18px;padding:14px;background:rgba(255,255,255,.03);min-width:0}
+.media h3{font-size:1rem;margin-bottom:10px}.media img,.media video{width:100%;max-height:340px;object-fit:contain;border-radius:14px;background:#000}
+iframe.map{width:100%;height:340px;border:0;border-radius:18px;margin-top:12px;background:#000}
+.timeline{display:grid;gap:10px;margin-top:14px}
+.event{border-left:4px solid var(--cyan);border-radius:0 14px 14px 0;background:rgba(255,255,255,.03);padding:12px 15px;overflow-wrap:anywhere}
+.event b{display:block}.event span{color:var(--muted);font-size:.88rem}.event p{color:#d7dee9;margin-top:4px;white-space:pre-wrap}
+footer{color:var(--dim);font-size:.9rem;padding:0 0 42px}
+@media(max-width:720px){.wrap{padding:0 14px}.card{padding:18px;border-radius:20px}iframe.map{height:300px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="./">Prado Legis <em>+ Prado em Documento</em> · Admin</a>
+  <div class="spacer">
+    <span class="hint" id="sessionInfo"></span>
+    <a class="btn" href="./">Site público</a>
+    <button class="btn" id="logout" type="button" hidden>Sair</button>
+  </div>
+</div></nav>
+
+<main><div class="wrap">
+  <div class="kicker">Painel fechado · triagem</div>
+  <h1>Demandas, pinos, fotos e prazos.</h1>
+  <p class="sub">Área do admin. Demanda registrada no site entra aqui depois do login: data de entrada, local no mapa, foto privada, protocolo, prazo, resposta e antes/depois. Nada desta tela é vitrine pública.</p>
+
+  <section class="card login" id="loginCard" aria-labelledby="loginTitle">
+    <h2 id="loginTitle">Entrar como admin</h2>
+    <p class="hint">Use o e-mail e a senha criados no Supabase Auth. A senha vai só para o Supabase; não fica no código do site.</p>
+    <form id="loginForm">
+      <label for="email">E-mail</label>
+      <input id="email" type="email" autocomplete="username" required placeholder="seu e-mail de admin">
+      <label for="password">Senha</label>
+      <input id="password" type="password" autocomplete="current-password" required placeholder="senha do Supabase Auth">
+      <div class="actions"><button class="btn btn-red" id="loginBtn" type="submit">Entrar no painel</button></div>
+    </form>
+    <div class="notice" id="loginNotice" role="status" aria-live="polite"></div>
+    <p class="hint">Primeiro acesso: criar o usuário em Supabase → Authentication → Users, desligar cadastro público e rodar o SQL de admin. Sem isso, o login pode até entrar, mas a lista fica bloqueada pelas políticas.</p>
+  </section>
+
+  <section id="panel" hidden>
+    <div class="stats" aria-label="Resumo das demandas">
+      <div class="stat"><b id="statTotal">0</b><span>demandas carregadas</span></div>
+      <div class="stat"><b id="statHoje">0</b><span>entraram hoje</span></div>
+      <div class="stat"><b id="statOntem">0</b><span>entraram ontem</span></div>
+      <div class="stat"><b id="statPrazo">0</b><span>prazo vencido ou vencendo</span></div>
+      <div class="stat"><b id="statFoto">0</b><span>com foto/vídeo</span></div>
+    </div>
+
+    <div class="card">
+      <div class="filters">
+        <div><label for="periodo">Período</label><select id="periodo">
+          <option value="todas">Todas</option><option value="hoje">Hoje</option><option value="ontem">Ontem</option>
+          <option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option>
+        </select></div>
+        <div><label for="filtroStatus">Status</label><select id="filtroStatus"><option value="">Todos</option></select></div>
+        <div><label for="busca">Buscar</label><input id="busca" placeholder="código, tema, local, protocolo…"></div>
+        <button class="btn btn-blue" id="recarregar" type="button">Recarregar</button>
+      </div>
+      <div class="notice" id="panelNotice" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="layout">
+      <section class="card" aria-labelledby="listaTitle">
+        <h2 id="listaTitle">Demandas registradas</h2>
+        <p class="hint" id="listaResumo"></p>
+        <div class="list" id="lista" style="margin-top:16px"></div>
+      </section>
+
+      <section class="card detail" id="detalhe" aria-labelledby="detalheTitle">
+        <h2 id="detalheTitle">Selecione uma demanda</h2>
+        <p class="hint">Toque numa demanda da lista para ver pino, foto, protocolo, prazo e atualizar antes/depois.</p>
+        <div id="detalheCorpo"></div>
+      </section>
+    </div>
+  </section>
+</div></main>
+
+<footer><div class="wrap">Prado Legis + Prado em Documento · iniciativa cidadã independente, sem vínculo com a Prefeitura nem com a Câmara. Painel interno de triagem; protocolo só depois de confirmado.</div></footer>
+
+<script>
+(function(){
+'use strict';
+var SUPABASE_URL='https://linlexssiuckrltmupku.supabase.co';
+var SUPABASE_PUBLISHABLE_KEY='sb_publishable_t-X0MxOUW7GvxYfSep957A_jOhynqm_';
+var BUCKET='midias-demandas';
+var SESSION_KEY='pradoLegisAdminSession';
+var demandas=[],movimentacoes=[],selecionada=null,signedCache={};
+
+function $(id){return document.getElementById(id)}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function notice(el,msg,tipo){el.className='notice show '+(tipo||'warn');el.innerHTML=msg}
+function clearNotice(el){el.className='notice';el.innerHTML=''}
+function session(){try{return JSON.parse(localStorage.getItem(SESSION_KEY)||'null')}catch(e){return null}}
+function saveSession(s){localStorage.setItem(SESSION_KEY,JSON.stringify(s))}
+function clearSession(){localStorage.removeItem(SESSION_KEY)}
+function fmtData(v){
+  if(!v)return 'não informado';
+  var d=new Date(v);if(isNaN(d))return String(v);
+  return new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Bahia',dateStyle:'short',timeStyle:'short'}).format(d)+' (America/Bahia)';
+}
+function fmtDia(v){
+  if(!v)return 'não informado';
+  var d=new Date(v);if(isNaN(d))return String(v);
+  return new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Bahia',dateStyle:'short'}).format(d);
+}
+function diaBahia(v){
+  var d=v?new Date(v):new Date();if(isNaN(d))return '';
+  return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bahia',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+}
+function prazoInfo(d){
+  if(!d.data_vencimento)return {txt:'sem prazo lançado',cls:'blue'};
+  var hoje=diaBahia(),venc=diaBahia(d.data_vencimento);
+  var diff=Math.round((new Date(venc+'T12:00:00Z')-new Date(hoje+'T12:00:00Z'))/86400000);
+  var feito=['CONCLUIDO','RESPONDIDO'].indexOf(String(d.status||'').toUpperCase())>=0||d.resultado==='feito';
+  if(feito)return {txt:'prazo '+fmtDia(d.data_vencimento)+' · encerrado',cls:'green'};
+  if(diff<0)return {txt:'prazo vencido há '+Math.abs(diff)+' dia(s) · '+fmtDia(d.data_vencimento),cls:'red'};
+  if(diff===0)return {txt:'prazo vence hoje · '+fmtDia(d.data_vencimento),cls:'amber'};
+  if(diff<=3)return {txt:'prazo em '+diff+' dia(s) · '+fmtDia(d.data_vencimento),cls:'amber'};
+  return {txt:'prazo '+fmtDia(d.data_vencimento),cls:'blue'};
+}
+function statusCls(s){
+  s=String(s||'').toUpperCase();
+  if(['CONCLUIDO','RESPONDIDO'].indexOf(s)>=0)return 'green';
+  if(['NAO_RESOLVIDO','VENCIDO'].indexOf(s)>=0)return 'red';
+  if(['NOVO','REVISAO','AGUARDANDO_RESPOSTA'].indexOf(s)>=0)return 'amber';
+  return 'blue';
+}
+function resultadoTxt(d){
+  if(d.resultado==='feito')return 'Feito';
+  if(d.resultado==='nao_feito')return 'Não feito';
+  if(d.resultado==='parcial')return 'Parcial';
+  if(String(d.status||'').toUpperCase()==='CONCLUIDO')return 'Feito';
+  if(String(d.status||'').toUpperCase()==='NAO_RESOLVIDO')return 'Não feito';
+  return 'Pendente';
+}
+async function authFetch(path,opts){
+  opts=opts||{};
+  var s=session();
+  var headers=Object.assign({'apikey':SUPABASE_PUBLISHABLE_KEY},opts.headers||{});
+  if(s&&s.access_token)headers.Authorization='Bearer '+s.access_token;
+  else headers.Authorization='Bearer '+SUPABASE_PUBLISHABLE_KEY;
+  var r=await fetch(SUPABASE_URL+path,Object.assign({},opts,{headers:headers}));
+  if(r.status===401&&s&&s.refresh_token&&!opts._retry){
+    if(await refreshSession())return authFetch(path,Object.assign({},opts,{_retry:true}));
+  }
+  return r;
+}
+async function refreshSession(){
+  var s=session();if(!s||!s.refresh_token)return false;
+  try{
+    var r=await fetch(SUPABASE_URL+'/auth/v1/token?grant_type=refresh_token',{
+      method:'POST',headers:{'apikey':SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json'},
+      body:JSON.stringify({refresh_token:s.refresh_token})
+    });
+    if(!r.ok)return false;
+    var data=await r.json();saveSession(data);return true;
+  }catch(e){return false}
+}
+async function login(email,password){
+  var r=await fetch(SUPABASE_URL+'/auth/v1/token?grant_type=password',{
+    method:'POST',headers:{'apikey':SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json'},
+    body:JSON.stringify({email:email,password:password})
+  });
+  var data=await r.json().catch(function(){return {}});
+  if(!r.ok)throw new Error(data.error_description||data.msg||data.message||('login HTTP '+r.status));
+  saveSession(data);return data;
+}
+function showPanel(){
+  var s=session();
+  $('loginCard').hidden=!!s;$('panel').hidden=!s;$('logout').hidden=!s;
+  $('sessionInfo').textContent=s&&s.user&&s.user.email?('Admin: '+s.user.email):'';
+}
+async function loadAll(){
+  clearNotice($('panelNotice'));
+  $('lista').innerHTML='<div class="empty">Carregando demandas…</div>';
+  var r=await authFetch('/rest/v1/demandas?select=*&order=criado_em.desc&limit=300');
+  if(!r.ok){
+    var txt=await r.text().catch(function(){return ''});
+    demandas=[];movimentacoes=[];render();
+    notice($('panelNotice'),'<strong>Login entrou, mas a lista não abriu (HTTP '+r.status+').</strong> Falta rodar o SQL de admin ou cadastrar este usuário em <b>admin_users</b>. Sem isso, as políticas fecham a leitura — é o comportamento seguro.'+(txt?'<br><small>'+esc(txt.slice(0,240))+'</small>':''),'err');
+    return;
+  }
+  demandas=await r.json();
+  var rm=await authFetch('/rest/v1/movimentacoes?select=*&order=criado_em.desc&limit=800');
+  movimentacoes=rm.ok?await rm.json():[];
+  if(!demandas.length){
+    notice($('panelNotice'),'<strong>Nenhuma demanda retornou.</strong> Se já houve registro no site, confira se o SQL de admin foi rodado e se este e-mail está em <b>admin_users</b> ativo. Lista vazia aqui não prova que não existe demanda no banco.','warn');
+  }
+  buildStatusFilter();render();
+  if(demandas.length&&!selecionada)selectDemand(demandas[0].id,false);
+}
+function buildStatusFilter(){
+  var atual=$('filtroStatus').value;
+  var vals=[...new Set(demandas.map(function(d){return d.status}).filter(Boolean))].sort();
+  $('filtroStatus').innerHTML='<option value="">Todos</option>'+vals.map(function(v){return '<option value="'+esc(v)+'">'+esc(v)+'</option>'}).join('');
+  $('filtroStatus').value=vals.indexOf(atual)>=0?atual:'';
+}
+function filtered(){
+  var periodo=$('periodo').value,status=$('filtroStatus').value,q=$('busca').value.trim().toLowerCase();
+  var hoje=diaBahia(),ontem=diaBahia(Date.now()-86400000);
+  return demandas.filter(function(d){
+    var dia=diaBahia(d.criado_em);
+    if(periodo==='hoje'&&dia!==hoje)return false;
+    if(periodo==='ontem'&&dia!==ontem)return false;
+    if(periodo==='7'&&Date.now()-new Date(d.criado_em).getTime()>7*86400000)return false;
+    if(periodo==='30'&&Date.now()-new Date(d.criado_em).getTime()>30*86400000)return false;
+    if(status&&d.status!==status)return false;
+    if(q){
+      var hay=[d.codigo,d.tipo,d.tema,d.competencia,d.orgao_destino,d.descricao_usuario,d.endereco_resolvido,d.protocolo_externo,d.status].join(' ').toLowerCase();
+      if(hay.indexOf(q)<0)return false;
+    }
+    return true;
+  });
+}
+function render(){
+  var hoje=diaBahia(),ontem=diaBahia(Date.now()-86400000);
+  $('statTotal').textContent=demandas.length;
+  $('statHoje').textContent=demandas.filter(function(d){return diaBahia(d.criado_em)===hoje}).length;
+  $('statOntem').textContent=demandas.filter(function(d){return diaBahia(d.criado_em)===ontem}).length;
+  $('statPrazo').textContent=demandas.filter(function(d){var p=prazoInfo(d);return p.cls==='red'||p.cls==='amber'}).length;
+  $('statFoto').textContent=demandas.filter(function(d){return d.midia_path}).length;
+  var rows=filtered();
+  $('listaResumo').textContent=rows.length+' demanda(s) neste filtro · mais recentes primeiro.';
+  if(!rows.length){$('lista').innerHTML='<div class="empty"><b>Nada neste filtro.</b>Troque o período ou limpe a busca.</div>';return}
+  $('lista').innerHTML=rows.map(function(d){
+    var p=prazoInfo(d);
+    return '<button type="button" class="item'+(selecionada&&selecionada.id===d.id?' active':'')+'" data-id="'+esc(d.id)+'">'
+      +'<span class="top"><span class="code">'+esc(d.codigo||d.id)+'</span><span class="badge '+statusCls(d.status)+'">'+esc(d.status||'SEM STATUS')+'</span></span>'
+      +'<p>'+esc(d.descricao_usuario||'Sem descrição')+'</p>'
+      +'<span class="meta"><span>Entrada: '+esc(fmtData(d.criado_em))+'</span><span>'+esc(d.tema||'Tema não informado')+'</span>'
+      +(d.endereco_resolvido?'<span>'+esc(d.endereco_resolvido)+'</span>':'')
+      +(d.latitude!=null&&d.longitude!=null?'<span>📍 '+Number(d.latitude).toFixed(6)+', '+Number(d.longitude).toFixed(6)+'</span>':'<span>sem pino</span>')
+      +(d.midia_path?'<span>'+(d.midia_tipo==='video'?'🎥 vídeo':'📷 foto')+'</span>':'')
+      +'<span>Protocolo: '+esc(d.protocolo_externo||'ainda não protocolado')+'</span>'
+      +'<span class="badge '+p.cls+'">'+esc(p.txt)+'</span><span>'+esc(resultadoTxt(d))+'</span></span></button>';
+  }).join('');
+  document.querySelectorAll('.item[data-id]').forEach(function(btn){
+    btn.addEventListener('click',function(){selectDemand(btn.dataset.id,true)});
+  });
+}
+function inputDateTime(v){
+  if(!v)return '';
+  var d=new Date(v);if(isNaN(d))return '';
+  var pad=function(n){return String(n).padStart(2,'0')};
+  return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
+}
+async function signedUrl(path){
+  if(!path)return null;
+  if(signedCache[path])return signedCache[path];
+  var r=await authFetch('/storage/v1/object/sign/'+BUCKET+'/'+path.split('/').map(encodeURIComponent).join('/'),{
+    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({expiresIn:3600})
+  });
+  if(!r.ok)throw new Error('foto privada HTTP '+r.status);
+  var data=await r.json();
+  var url=data.signedURL||data.signedUrl||data.url;
+  if(url&&url.charAt(0)==='/')url=SUPABASE_URL+'/storage/v1'+url;
+  signedCache[path]=url;return url;
+}
+async function mediaHtml(titulo,path,tipo){
+  if(!path)return '<div class="media"><h3>'+esc(titulo)+'</h3><p class="hint">Sem arquivo lançado.</p></div>';
+  try{
+    var url=await signedUrl(path);
+    var inner=tipo==='video'
+      ?'<video controls playsinline preload="metadata" src="'+esc(url)+'"></video>'
+      :'<img alt="'+esc(titulo)+' da demanda" src="'+esc(url)+'">';
+    return '<div class="media"><h3>'+esc(titulo)+'</h3>'+inner+'<p class="hint">Arquivo privado · link temporário de 1 hora.<br>'+esc(path)+'</p></div>';
+  }catch(e){
+    return '<div class="media"><h3>'+esc(titulo)+'</h3><p class="hint"><strong>Não abriu o arquivo privado.</strong> Confira a política de leitura do bucket para admin no SQL.<br>'+esc(path)+'</p></div>';
+  }
+}
+async function selectDemand(id,scroll){
+  selecionada=demandas.find(function(d){return String(d.id)===String(id)})||null;
+  render();
+  if(!selecionada)return;
+  var d=selecionada,p=prazoInfo(d);
+  var coord=(d.latitude!=null&&d.longitude!=null)?Number(d.latitude).toFixed(6)+', '+Number(d.longitude).toFixed(6):null;
+  var eventos=movimentacoes.filter(function(m){return String(m.demanda_id)===String(d.id)});
+  $('detalheTitle').textContent=(d.codigo||'Demanda')+' · '+(d.tema||'');
+  $('detalheCorpo').innerHTML=
+    '<div class="meta"><span class="badge '+statusCls(d.status)+'">'+esc(d.status||'SEM STATUS')+'</span>'
+    +'<span>Entrada: '+esc(fmtData(d.criado_em))+'</span><span>'+esc(d.tipo||'')+'</span><span>'+esc(d.competencia||'')+'</span>'
+    +'<span>'+esc(d.orgao_destino||'Órgão a definir')+'</span><span class="badge '+p.cls+'">'+esc(p.txt)+'</span></div>'
+    +'<p class="desc">'+esc(d.descricao_usuario||'Sem descrição')+'</p>'
+    +(d.endereco_resolvido?'<p class="hint"><strong>Local:</strong> '+esc(d.endereco_resolvido)+'</p>':'')
+    +(coord?'<iframe class="map" title="Mapa do pino da demanda" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q='+encodeURIComponent(coord)+'&t=k&z=18&output=embed"></iframe>'
+      +'<div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(coord)+'">Abrir pino no Google Maps ↗</a></div>'
+      :'<p class="hint"><strong>Sem pino:</strong> esta demanda não trouxe latitude/longitude.</p>')
+    +'<div class="media-grid" id="mediaGrid"><div class="media"><h3>Antes / original</h3><p class="hint">Abrindo arquivo privado…</p></div></div>'
+    +'<form id="editForm">'
+    +'<div class="grid2">'
+    +'<div><label for="eStatus">Status</label><select id="eStatus">'
+    +['NOVO','REVISAO','PROTOCOLADO','AGUARDANDO_RESPOSTA','RESPONDIDO','CONCLUIDO','NAO_RESOLVIDO','ARQUIVADO'].map(function(s){return '<option'+(String(d.status||'').toUpperCase()===s?' selected':'')+'>'+s+'</option>'}).join('')
+    +'</select></div>'
+    +'<div><label for="eResultado">Resultado no local</label><select id="eResultado">'
+    +'<option value="pendente"'+(resultadoTxt(d)==='Pendente'?' selected':'')+'>Pendente</option>'
+    +'<option value="feito"'+(resultadoTxt(d)==='Feito'?' selected':'')+'>Feito</option>'
+    +'<option value="nao_feito"'+(resultadoTxt(d)==='Não feito'?' selected':'')+'>Não feito</option>'
+    +'<option value="parcial"'+(resultadoTxt(d)==='Parcial'?' selected':'')+'>Parcial</option></select></div>'
+    +'<div><label for="eProtocolo">Protocolo no órgão</label><input id="eProtocolo" value="'+esc(d.protocolo_externo||'')+'" placeholder="número retornado pelo órgão"></div>'
+    +'<div><label for="eDataProtocolo">Data do protocolo</label><input id="eDataProtocolo" type="datetime-local" value="'+esc(inputDateTime(d.data_protocolo))+'"></div>'
+    +'<div><label for="eVencimento">Prazo / vencimento</label><input id="eVencimento" type="datetime-local" value="'+esc(inputDateTime(d.data_vencimento))+'"></div>'
+    +'<div><label for="eDataResposta">Data da resposta</label><input id="eDataResposta" type="datetime-local" value="'+esc(inputDateTime(d.data_resposta))+'"></div>'
+    +'</div>'
+    +'<label for="eResposta">Resposta do órgão / o que foi feito</label><textarea id="eResposta" placeholder="Resumo fiel da resposta, sem dado pessoal desnecessário">'+esc(d.resposta_orgao||'')+'</textarea>'
+    +'<label for="eDepois">Foto/vídeo do depois (opcional)</label><input id="eDepois" type="file" accept="image/*,video/*">'
+    +'<p class="hint">O depois vai para o mesmo bucket privado, na pasta do código da demanda. Não publique rosto de criança, placa ou documento pessoal.</p>'
+    +'<label class="check"><input id="eVitrine" type="checkbox"'+(d.publicar_vitrine?' checked':'')+'> Liberar para vitrine pública depois de revisão</label>'
+    +'<div class="actions"><button class="btn btn-red" id="saveBtn" type="submit">Salvar atualização</button></div>'
+    +'<div class="notice" id="editNotice" role="status" aria-live="polite"></div>'
+    +'</form>'
+    +'<h3 style="margin-top:24px">Movimentações</h3><div class="timeline">'
+    +(eventos.length?eventos.map(function(m){
+        return '<div class="event"><b>'+esc(m.evento||'EVENTO')+'</b><span>'+esc(fmtData(m.criado_em))+'</span>'
+          +(m.detalhe?'<p>'+esc(m.detalhe)+'</p>':'')
+          +(m.fonte_url?'<p><a target="_blank" rel="noopener" href="'+esc(m.fonte_url)+'">Fonte ↗</a></p>':'')+'</div>';
+      }).join(''):'<div class="empty">Sem movimentação lançada.</div>')
+    +'</div>';
+  var grid=$('mediaGrid');
+  grid.innerHTML=(await mediaHtml('Antes / original',d.midia_path,d.midia_tipo))
+    +(await mediaHtml('Depois',d.foto_depois_path,d.foto_depois_tipo));
+  $('editForm').addEventListener('submit',saveDemand);
+  if(scroll&&window.innerWidth<=900)$('detalhe').scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function uploadDepois(d,file){
+  var tipos=['image/jpeg','image/png','image/webp','image/gif','image/heic','image/heif','video/mp4','video/webm','video/quicktime'];
+  if(file.size>50*1024*1024)throw new Error('arquivo do depois maior que 50 MB');
+  if(tipos.indexOf(file.type)<0)throw new Error('formato do depois ainda não liberado');
+  var nome=(file.name||'depois').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9._-]+/g,'-').replace(/^-+|-+$/g,'').slice(-90)||'depois';
+  var uuid=crypto.randomUUID?crypto.randomUUID():'depois-'+Date.now();
+  var path=(d.codigo||d.id)+'/depois-'+uuid+'-'+nome;
+  var r=await authFetch('/storage/v1/object/'+BUCKET+'/'+path.split('/').map(encodeURIComponent).join('/'),{
+    method:'POST',headers:{'Content-Type':file.type,'x-upsert':'false'},body:file
+  });
+  if(!r.ok)throw new Error('upload do depois HTTP '+r.status+' — confira a política de escrita do bucket para admin');
+  return {path:path,tipo:file.type.indexOf('video/')===0?'video':'foto'};
+}
+async function patchDemand(id,payload){
+  return authFetch('/rest/v1/demandas?id=eq.'+encodeURIComponent(id),{
+    method:'PATCH',headers:{'Content-Type':'application/json','Prefer':'return=representation'},
+    body:JSON.stringify(payload)
+  });
+}
+async function saveDemand(ev){
+  ev.preventDefault();
+  if(!selecionada)return;
+  var btn=$('saveBtn');btn.disabled=true;btn.textContent='Salvando…';
+  var note=$('editNotice');clearNotice(note);
+  try{
+    var d=selecionada;
+    var depoisFile=$('eDepois').files[0];
+    var depois=null;
+    if(depoisFile)depois=await uploadDepois(d,depoisFile);
+    var iso=function(id){var v=$(id).value;return v?new Date(v).toISOString():null};
+    var core={
+      status:$('eStatus').value,
+      protocolo_externo:$('eProtocolo').value.trim()||null,
+      data_protocolo:iso('eDataProtocolo'),
+      data_vencimento:iso('eVencimento'),
+      publicar_vitrine:$('eVitrine').checked
+    };
+    var full=Object.assign({},core,{
+      resultado:$('eResultado').value,
+      resposta_orgao:$('eResposta').value.trim()||null,
+      data_resposta:iso('eDataResposta')
+    });
+    if(depois){full.foto_depois_path=depois.path;full.foto_depois_tipo=depois.tipo}
+    var r=await patchDemand(d.id,full);
+    var avisoSql='';
+    if(!r.ok){
+      var txt=await r.text().catch(function(){return ''});
+      if(/foto_depois|resposta_orgao|data_resposta|resultado|PGRST204|column/i.test(txt)){
+        r=await patchDemand(d.id,core);
+        avisoSql=' Status/protocolo/prazo salvaram, mas <strong>resposta, resultado e depois dependem do SQL de admin</strong> (colunas novas).';
+        if(depois)avisoSql+=' O arquivo do depois subiu, mas o vínculo ainda não gravou.';
+      }else{
+        throw new Error('salvar HTTP '+r.status+(txt?' — '+txt.slice(0,240):''));
+      }
+    }
+    if(!r.ok){
+      var txt2=await r.text().catch(function(){return ''});
+      throw new Error('salvar HTTP '+r.status+(txt2?' — '+txt2.slice(0,240):''));
+    }
+    var rows=await r.json().catch(function(){return []});
+    if(rows&&rows[0])Object.assign(d,rows[0]);
+    else Object.assign(d,full);
+    try{
+      await authFetch('/rest/v1/movimentacoes',{
+        method:'POST',headers:{'Content-Type':'application/json','Prefer':'return=minimal'},
+        body:JSON.stringify({
+          demanda_id:d.id,evento:'ATUALIZACAO_ADMIN',
+          detalhe:'Status '+d.status+' · protocolo '+(d.protocolo_externo||'não lançado')+' · prazo '+(d.data_vencimento?fmtDia(d.data_vencimento):'não lançado')+' · resultado '+resultadoTxt(d)+'.',
+          fonte_url:location.href.split('#')[0]
+        })
+      });
+    }catch(e){}
+    notice(note,'<strong>Atualização salva.</strong>'+avisoSql,'ok');
+    await loadAll();
+    await selectDemand(d.id,false);
+    notice($('editNotice'),'<strong>Atualização salva.</strong>'+avisoSql,'ok');
+  }catch(e){
+    notice(note,'<strong>Não salvou:</strong> '+esc(e.message||e),'err');
+  }finally{
+    var b=$('saveBtn');if(b){b.disabled=false;b.textContent='Salvar atualização'}
+  }
+}
+$('loginForm').addEventListener('submit',async function(ev){
+  ev.preventDefault();
+  var btn=$('loginBtn');btn.disabled=true;btn.textContent='Entrando…';clearNotice($('loginNotice'));
+  try{
+    await login($('email').value.trim(),$('password').value);
+    $('password').value='';
+    showPanel();await loadAll();
+  }catch(e){
+    notice($('loginNotice'),'<strong>Não entrou:</strong> '+esc(e.message||e)+'<br>Confira se o usuário foi criado no Supabase Auth e se o cadastro público está desligado.','err');
+  }finally{btn.disabled=false;btn.textContent='Entrar no painel'}
+});
+$('logout').addEventListener('click',async function(){
+  try{await authFetch('/auth/v1/logout',{method:'POST'})}catch(e){}
+  clearSession();demandas=[];movimentacoes=[];selecionada=null;signedCache={};
+  showPanel();
+});
+$('recarregar').addEventListener('click',loadAll);
+['periodo','filtroStatus','busca'].forEach(function(id){
+  $(id).addEventListener('input',render);$(id).addEventListener('change',render);
+});
+showPanel();
+if(session())loadAll();
+})();
+</script>
+</body>
+</html>
