@@ -31,7 +31,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;max-width:100%;overflow-x:hidden}
-body{font-family:var(--font);background:var(--bg);color:var(--text);overflow-x:hidden;max-width:100%;line-height:1.5}
+body{font-family:var(--font);background:var(--bg);color:var(--text);overflow-x:hidden;max-width:100%;line-height:1.5;padding-top:64px}
 img,video,iframe{max-width:100%}
 .wrap,.hero .wrap,section .wrap,footer .wrap{min-width:0}
 ::selection{background:var(--red);color:#fff}
@@ -51,7 +51,7 @@ a{color:inherit}
           mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
 
 /* ---------- topo ---------- */
-nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(5,7,12,.72);border-bottom:1px solid var(--line)}
+nav{position:fixed;top:0;left:0;right:0;z-index:10000;backdrop-filter:blur(16px);background:rgba(5,7,12,.88);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:18px;height:64px}
 .logo{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.02em;text-decoration:none;font-size:1.02rem}
 .logo .mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:1.05rem;
@@ -88,7 +88,7 @@ h1 .thin{display:block;font-weight:300;letter-spacing:.01em}
 .stat:nth-child(3) b{color:var(--amber)}.stat:nth-child(4) b{color:var(--green)}
 
 /* ---------- como ler ---------- */
-section{padding:44px 0 8px}
+section{padding:44px 0 8px;scroll-margin-top:76px}
 .kicker{font-size:.78rem;font-weight:850;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
 h2.sec{font-size:clamp(1.7rem,4.5vw,2.6rem);font-weight:930;letter-spacing:-.01em;line-height:1.08}
 .sec-sub{color:var(--muted);max-width:640px;margin-top:10px}
@@ -225,11 +225,12 @@ footer b{color:var(--muted)}
 .mobile-hub{display:none}
 @media(max-width:720px){
   .wrap{padding:0 14px}
-  nav .wrap{height:58px;gap:8px;padding-right:132px}
-  nav .cta{display:none}
+  body{padding-top:58px}
+  nav .wrap{height:58px;gap:8px}
+  nav .cta{margin-left:auto;padding:9px 12px;font-size:.8rem;white-space:nowrap}
   .logo{font-size:.82rem;gap:8px;min-width:0}.logo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .md-logo{width:34px;height:34px;flex-basis:34px}
-  #btn-compartilhar{top:9px!important;right:10px!important;padding:11px 14px!important;font-size:.88rem!important}
+  #btn-compartilhar{top:66px!important;right:10px!important;padding:11px 14px!important;font-size:.88rem!important}
   .hero{padding:28px 0 18px}
   .eyebrow{font-size:.66rem;line-height:1.35;padding:7px 10px;letter-spacing:.08em}
   h1{font-size:2.65rem;margin:16px 0 4px}
@@ -280,7 +281,7 @@ footer b{color:var(--muted)}
 <nav><div class="wrap">
   <a class="logo" href="#"><svg class="md-logo" viewBox="0 0 96 96" role="img" aria-label="Logo MD"><defs><linearGradient id="mdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#37e0ff"/><stop offset=".55" stop-color="#2ea8ff"/><stop offset="1" stop-color="#ff2e4d"/></linearGradient></defs><rect x="4" y="4" width="88" height="88" rx="24" fill="#061c33" stroke="url(#mdg)" stroke-width="4"/><path d="M18 68V28l14 22 14-22v40" fill="none" stroke="url(#mdg)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 28h10c13 0 20 8 20 20S77 68 64 68H54z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><circle cx="48" cy="18" r="4" fill="#2ee6a8"/></svg><span>Prado Legis <em>+ Prado em Documento</em></span></a>
   <div class="links">
-    <a href="#registrar">Registrar</a><a href="#gabinete">Gabinete</a><a href="#documentos">Documentos</a><a href="#protocoladas">Protocoladas</a><a href="#metodo">Método</a>
+    <a href="#registrar">Demanda</a><a href="#gabinete">Gabinete</a><a href="#documentos">Documentos</a><a href="#protocoladas">Protocoladas</a><a href="#metodo">Método</a>
   </div>
   <a class="cta" href="#registrar">Registrar demanda</a>
 </div></nav>
@@ -290,7 +291,6 @@ footer b{color:var(--muted)}
   <h1>Prado Legis<span class="thin">+ Prado em</span><span class="grad">Documento.</span></h1>
   <p class="lead">Sua demanda entra. <strong>O papel mostra o caminho.</strong> Registro, mapa, foto, triagem por competência legislativa ou executiva e acompanhamento do que já foi protocolado — com documento, data, protocolo e fonte oficial.</p>
   <div class="hero-actions">
-    <a class="btn btn-red" href="#registrar">Registrar demanda →</a>
     <a class="btn btn-ghost" href="#documentos">Ver cards das pautas ↓</a>
   </div>
   <div class="stats">
@@ -308,7 +308,6 @@ footer b{color:var(--muted)}
 <div class="kicker">Escolha uma etapa</div><h2>O que você quer fazer?</h2>
 <p>Toque num card. Abre só aquela parte, sem rolar a página inteira.</p>
 <div class="hub-grid">
-<a class="hub-card" href="#registrar" data-open="registrar"><i class="ico">📍</i><b>Registrar demanda</b><span>Foto, mapa, crítica ou sugestão</span></a>
 <a class="hub-card" href="#prateleiras" data-open="prateleiras documentos"><i class="ico">📄</i><b>Documentos</b><span>Cards, valores e fonte oficial</span></a>
 <a class="hub-card" href="#protocoladas" data-open="protocoladas"><i class="ico">🧾</i><b>Protocoladas</b><span>12 frentes e prazos acompanhados</span></a>
 <a class="hub-card" href="#frentes" data-open="registrar"><i class="ico">🏥</i><b>Frentes</b><span>Saúde, educação, mobilidade e mais</span></a>
@@ -318,7 +317,7 @@ footer b{color:var(--muted)}
 
 <section id="registrar" style="padding-top:34px"><div class="wrap">
 <div class="kicker">Gabinete independente · MVP</div>
-<h2 class="sec">Registrar demanda</h2>
+<h2 class="sec">Sua demanda</h2>
 <p class="sec-sub"><strong>Iniciativa cidadã independente, sem vínculo com a Prefeitura nem com a Câmara.</strong> Recebe, tria e prepara o encaminhamento. Se for competência de vereador, prepara indicação, requerimento, pedido ou ofício. Se for do Executivo, prepara o escopo para a secretaria pertinente — unificado quando envolver mais de uma. <strong>Protocolo só depois de confirmado.</strong> Esta página, sozinha, não protocola.</p>
 <div class="gabinete-grid">
 <div class="panel-card">
@@ -345,7 +344,7 @@ footer b{color:var(--muted)}
 <p class="hint">Sem preencher, nenhum dado pessoal entra no resumo. Nesta fase, nome e contato ficam só no resumo deste aparelho, não são enviados ao banco de triagem e nunca são publicados na vitrine.</p></details>
 <div class="notice"><strong>Iniciativa cidadã independente:</strong> sem vínculo com a Prefeitura nem com a Câmara. <strong>Limite desta fase:</strong> registrar aqui envia a demanda para a fila privada de triagem do Prado Legis e guarda uma cópia do resumo neste aparelho; nada é protocolado automaticamente em órgão público. Protocolo só depois da confirmação.</div>
 <div class="notice" style="margin-top:14px"><strong>Aviso:</strong> gerar, copiar, exportar ou registrar nesta página <strong>não protocola automaticamente</strong> em Prefeitura, Câmara ou qualquer órgão. É rascunho para confirmação. Protocolo só existe depois do envio confirmado e do retorno do número.</div>
-<div class="hero-actions"><button class="btn btn-red" id="registrarDemanda" type="button">Registrar demanda</button><button class="btn btn-ghost" id="gerar" type="button">Gerar resumo para confirmar</button><button class="btn btn-ghost" id="copiar" type="button" disabled>Copiar resumo</button><button class="btn btn-ghost" id="exportarJson" type="button">Exportar JSON</button><button class="btn btn-ghost" id="exportarTexto" type="button">Exportar texto/PDF</button></div><p class="hint">A exportação leva carimbo de hora local (America/Bahia), lista de anexos e hash SHA-256 do pacote, quando o navegador permite. Guarde também o arquivo original da foto ou do vídeo.</p><p class="hint" id="registroStatus" aria-live="polite"></p>
+<div class="hero-actions"><button class="btn btn-red" id="registrarDemanda" type="button">Enviar para triagem</button><button class="btn btn-ghost" id="gerar" type="button">Gerar resumo para confirmar</button><button class="btn btn-ghost" id="copiar" type="button" disabled>Copiar resumo</button><button class="btn btn-ghost" id="exportarJson" type="button">Exportar JSON</button><button class="btn btn-ghost" id="exportarTexto" type="button">Exportar texto/PDF</button></div><p class="hint">A exportação leva carimbo de hora local (America/Bahia), lista de anexos e hash SHA-256 do pacote, quando o navegador permite. Guarde também o arquivo original da foto ou do vídeo.</p><p class="hint" id="registroStatus" aria-live="polite"></p>
 <div class="output" id="saida" aria-live="polite"></div>
 </div>
 <aside>
@@ -918,7 +917,7 @@ busca.addEventListener('input',render);render();
  document.addEventListener('keydown',e=>{if(e.key==='Escape')fechar()});
 })();
 </script>
-<button id="btn-compartilhar" type="button" style="position:fixed;right:12px;top:12px;z-index:10001;border:0;border-radius:999px;padding:14px 20px;font-weight:800;font-size:1rem;cursor:pointer;background:linear-gradient(90deg,#37e0ff,#2ea8ff);color:#02131f;box-shadow:0 8px 28px rgba(0,0,0,.45)">↗ Compartilhar</button>
+<button id="btn-compartilhar" type="button" style="position:fixed;right:12px;top:76px;z-index:9999;border:0;border-radius:999px;padding:14px 20px;font-weight:800;font-size:1rem;cursor:pointer;background:linear-gradient(90deg,#37e0ff,#2ea8ff);color:#02131f;box-shadow:0 8px 28px rgba(0,0,0,.45)">↗ Compartilhar</button>
 <script>
 document.getElementById('btn-compartilhar').addEventListener('click', async () => {
   const dados = {title: document.title, text: document.title, url: location.href};
@@ -931,7 +930,7 @@ document.getElementById('btn-compartilhar').addEventListener('click', async () =
 (function(){
   if(!window.matchMedia('(max-width: 720px)').matches) return;
   var ids=['registrar','como-ler','prateleiras','documentos','metodo','protocoladas'];
-  var labels={registrar:'Registrar demanda',gabinete:'Gabinete e pautas','como-ler':'Como ler o documento',prateleiras:'Documentos por área',documentos:'Cards dos documentos',metodo:'Método',protocoladas:'Protocoladas e prazos'};
+  var labels={registrar:'Sua demanda',gabinete:'Gabinete e pautas','como-ler':'Como ler o documento',prateleiras:'Documentos por área',documentos:'Cards dos documentos',metodo:'Método',protocoladas:'Protocoladas e prazos'};
   function setup(el){
     if(!el || el.dataset.mobileReady) return;
     el.dataset.mobileReady='1'; el.classList.add('mobile-panel');
