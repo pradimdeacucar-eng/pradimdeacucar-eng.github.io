@@ -195,7 +195,7 @@ footer b{color:var(--muted)}
 .hint{font-size:.9rem;color:var(--muted);margin-top:6px;line-height:1.45}
 .photo{border:1.5px dashed rgba(55,224,255,.55);border-radius:18px;padding:18px;text-align:center;background:rgba(46,168,255,.06);outline:none;cursor:pointer}
 .photo:focus,.photo.drag{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(55,224,255,.22),0 0 26px rgba(55,224,255,.35)}
-.photo img{max-width:100%;max-height:280px;border-radius:14px;display:none;margin:12px auto 0}
+.photo img,.photo video{max-width:100%;max-height:280px;border-radius:14px;display:none;margin:12px auto 0}
 .notice{background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.45);color:#ffe9bd;border-radius:16px;padding:15px 16px;line-height:1.5;margin-top:16px}
 .output{white-space:pre-wrap;background:#03131f;border:1px solid rgba(55,224,255,.4);color:#d9f6ff;border-radius:18px;padding:18px;line-height:1.55;display:none;margin-top:16px;word-break:break-word}
 .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.cat{background:rgba(46,168,255,.12);border:1px solid rgba(55,224,255,.28);color:#d9f6ff;border-radius:16px;padding:14px;font-weight:850;text-align:center;font-family:inherit;font-size:1rem}button.cat{cursor:pointer}button.cat:hover,button.cat:focus-visible{background:rgba(55,224,255,.28);outline:2px solid var(--cyan);outline-offset:2px}
@@ -312,20 +312,20 @@ footer b{color:var(--muted)}
 <div class="hero-actions" style="margin-top:14px"><a class="btn btn-ghost" id="abrirMapa" href="https://www.google.com/maps/@-17.338,-39.222,15z/data=!3m1!1e3" target="_blank" rel="noopener">Abrir no Google Maps para criar o pino ↗</a></div>
 <label for="mapa">Link ou coordenada do Google Maps (opcional)</label><input id="mapa" placeholder="Cole o link do pino ou a coordenada" autocomplete="off"><p class="hint" id="mapaStatus" aria-live="polite">Cole um link com coordenada ou digite latitude, longitude para fixar o pino na miniatura.</p>
 <label for="descricao">O que acontece?</label><textarea id="descricao" placeholder="Conte em poucas linhas: o problema ou a proposta, desde quando e quem é afetado."></textarea>
-<label>Foto (opcional)</label>
+<label>Foto ou vídeo curto (opcional)</label>
 <div class="photo" id="photoBox" tabindex="0" role="button" aria-label="Adicionar foto: escolher arquivo, arrastar ou colar">
-<strong>Clique para escolher, arraste a foto para cá ou cole com Ctrl+V</strong>
-<div class="hint">Aceita foto da galeria, do computador, da área de trabalho ou copiada de outro aplicativo. Se a foto tiver GPS no EXIF, latitude e longitude são lidas no seu navegador e preenchem local, mapa e resumo. A foto fica no seu aparelho nesta etapa. Não envie rosto de criança, placa ou documento pessoal.</div>
-<input id="foto" type="file" accept="image/*" style="margin-top:14px">
-<img id="preview" alt="Pré-visualização da foto escolhida"><p class="hint" id="fotoStatus" aria-live="polite"></p>
+<strong>Clique para escolher, arraste a foto/vídeo para cá ou cole uma foto com Ctrl+V</strong>
+<div class="hint">Aceita foto ou vídeo curto de até 50 MB. Se a foto tiver GPS no EXIF, latitude e longitude são lidas no seu navegador e preenchem local, mapa e resumo. Ao registrar, o arquivo vai para armazenamento privado de triagem e não é publicado na vitrine. Não envie rosto de criança, placa ou documento pessoal.</div>
+<input id="foto" type="file" accept="image/*,video/*" style="margin-top:14px">
+<img id="preview" alt="Pré-visualização da foto escolhida"><video id="previewVideo" controls playsinline preload="metadata" aria-label="Pré-visualização do vídeo escolhido"></video><p class="hint" id="fotoStatus" aria-live="polite"></p>
 </div>
 <details class="optional" style="margin-top:18px"><summary style="cursor:pointer;font-weight:900;color:var(--cyan)">Meus dados — só se eu quiser retorno</summary>
 <label for="nome">Nome (opcional)</label><input id="nome" placeholder="Pode deixar em branco" autocomplete="name">
 <label for="contato">Telefone ou e-mail (opcional)</label><input id="contato" placeholder="Pode deixar em branco" autocomplete="tel">
-<p class="hint">Sem preencher, nenhum dado pessoal entra no resumo. Nome e contato nunca são publicados na vitrine.</p></details>
-<div class="notice"><strong>Iniciativa cidadã independente:</strong> sem vínculo com a Prefeitura nem com a Câmara. <strong>Limite desta fase:</strong> registrar aqui gera e guarda o resumo neste aparelho para confirmação e envio pelo canal indicado; nada é protocolado automaticamente. Protocolo só depois da confirmação.</div>
+<p class="hint">Sem preencher, nenhum dado pessoal entra no resumo. Nesta fase, nome e contato ficam só no resumo deste aparelho, não são enviados ao banco de triagem e nunca são publicados na vitrine.</p></details>
+<div class="notice"><strong>Iniciativa cidadã independente:</strong> sem vínculo com a Prefeitura nem com a Câmara. <strong>Limite desta fase:</strong> registrar aqui envia a demanda para a fila privada de triagem do Prado Legis e guarda uma cópia do resumo neste aparelho; nada é protocolado automaticamente em órgão público. Protocolo só depois da confirmação.</div>
 <div class="notice" style="margin-top:14px"><strong>Aviso:</strong> gerar, copiar, exportar ou registrar nesta página <strong>não protocola automaticamente</strong> em Prefeitura, Câmara ou qualquer órgão. É rascunho para confirmação. Protocolo só existe depois do envio confirmado e do retorno do número.</div>
-<div class="hero-actions"><button class="btn btn-red" id="registrarDemanda" type="button">Registrar demanda</button><button class="btn btn-ghost" id="gerar" type="button">Gerar resumo para confirmar</button><button class="btn btn-ghost" id="copiar" type="button" disabled>Copiar resumo</button><button class="btn btn-ghost" id="exportarJson" type="button">Exportar JSON</button><button class="btn btn-ghost" id="exportarTexto" type="button">Exportar texto/PDF</button></div><p class="hint">A exportação leva carimbo de hora local (America/Bahia), lista de anexos e hash SHA-256 do pacote, quando o navegador permite. A foto continua como anexo separado para enviar junto.</p><p class="hint" id="registroStatus" aria-live="polite"></p>
+<div class="hero-actions"><button class="btn btn-red" id="registrarDemanda" type="button">Registrar demanda</button><button class="btn btn-ghost" id="gerar" type="button">Gerar resumo para confirmar</button><button class="btn btn-ghost" id="copiar" type="button" disabled>Copiar resumo</button><button class="btn btn-ghost" id="exportarJson" type="button">Exportar JSON</button><button class="btn btn-ghost" id="exportarTexto" type="button">Exportar texto/PDF</button></div><p class="hint">A exportação leva carimbo de hora local (America/Bahia), lista de anexos e hash SHA-256 do pacote, quando o navegador permite. Guarde também o arquivo original da foto ou do vídeo.</p><p class="hint" id="registroStatus" aria-live="polite"></p>
 <div class="output" id="saida" aria-live="polite"></div>
 </div>
 <aside>
@@ -552,9 +552,12 @@ busca.addEventListener('input',render);render();
  const tema=document.getElementById('tema'),competencia=document.getElementById('competencia');
  function atualizaComp(){competencia.textContent=comp[tema.value]||comp['Outro']}
  tema.addEventListener('change',atualizaComp);atualizaComp();
- const foto=document.getElementById('foto'),preview=document.getElementById('preview'),box=document.getElementById('photoBox'),fotoStatus=document.getElementById('fotoStatus');
+ const foto=document.getElementById('foto'),preview=document.getElementById('preview'),previewVideo=document.getElementById('previewVideo'),box=document.getElementById('photoBox'),fotoStatus=document.getElementById('fotoStatus');
  const mapaInput=document.getElementById('mapa'),mapaFrame=document.getElementById('mapaFrame'),abrirMapa=document.getElementById('abrirMapa'),mapaStatus=document.getElementById('mapaStatus'),localInput=document.getElementById('local');
- let fotoNome='',fotoGPS='',fotoMeta=null;
+ let fotoNome='',fotoGPS='',fotoMeta=null,midiaFile=null,ultimoCodigoInterno=null;
+ const SUPABASE_URL='https://linlexssiuckrltmupku.supabase.co';
+ const SUPABASE_PUBLISHABLE_KEY='sb_publishable_t-X0MxOUW7GvxYfSep957A_jOhynqm_';
+ const SUPABASE_BUCKET='midias-demandas';
  function coordsDoTexto(txt){
   if(!txt)return null;
   let m=txt.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/)||txt.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/)||txt.match(/[?&](?:q|query|ll|center)=(-?\d+(?:\.\d+)?)(?:%2C|,)(-?\d+(?:\.\d+)?)/i)||txt.match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);
@@ -605,10 +608,17 @@ busca.addEventListener('input',render);render();
   return null;
  }
  async function mostraFoto(file){
-  if(!file||!file.type.startsWith('image/'))return;
-  fotoNome=file.name||'foto colada/arrastada';fotoGPS='';fotoMeta={nome:fotoNome,tipo:file.type||'imagem',tamanho_bytes:file.size||null,ultima_modificacao:file.lastModified?new Date(file.lastModified).toISOString():null,gps_exif:null};
-  preview.src=URL.createObjectURL(file);preview.style.display='block';
+  if(!file||!(file.type.startsWith('image/')||file.type.startsWith('video/')))return;
+  ultimoCodigoInterno=null;midiaFile=file;
+  const ehVideo=file.type.startsWith('video/');
+  fotoNome=file.name||(ehVideo?'video-sem-nome':'foto colada/arrastada');fotoGPS='';
+  fotoMeta={nome:fotoNome,tipo:file.type||(ehVideo?'video':'imagem'),midia_tipo:ehVideo?'video':'foto',tamanho_bytes:file.size||null,ultima_modificacao:file.lastModified?new Date(file.lastModified).toISOString():null,gps_exif:null,envio_status:'pendente'};
+  const url=URL.createObjectURL(file);
+  if(ehVideo){preview.style.display='none';preview.removeAttribute('src');previewVideo.src=url;previewVideo.style.display='block';}
+  else{previewVideo.pause();previewVideo.style.display='none';previewVideo.removeAttribute('src');preview.src=url;preview.style.display='block';}
   try{const dt=new DataTransfer();dt.items.add(file);foto.files=dt.files}catch(e){}
+  if(file.size>50*1024*1024){fotoStatus.textContent='Arquivo maior que 50 MB: a demanda pode ser registrada, mas este arquivo não será enviado nesta fase. Guarde o original.';return;}
+  if(ehVideo){fotoStatus.textContent='Vídeo anexado. Confira o local no mapa ou cole a coordenada; vídeo pode perder o GPS ao ser compartilhado.';return;}
   fotoStatus.textContent='Foto anexada. Lendo GPS do EXIF, se houver…';
   try{
    const gps=await gpsExif(file);
@@ -627,13 +637,15 @@ busca.addEventListener('input',render);render();
  function pacoteDemanda(){
   const v=id=>document.getElementById(id).value.trim();
   const carimbo=carimboBahia();
-  const anexos=fotoMeta?[Object.assign({},fotoMeta,{observacao:'anexar o arquivo da foto no envio; ela não vai embutida neste pacote'})]:[];
+  const anexos=fotoMeta?[Object.assign({},fotoMeta,{observacao:fotoMeta.envio_status==='enviado'?'arquivo enviado ao armazenamento privado de triagem; guarde também o original':'guardar o arquivo original; ele não vai embutido neste pacote'})]:[];
   const pacote={
    iniciativa:'Prado Legis + Prado em Documento — iniciativa cidadã independente',
    vinculo_oficial:'Sem vínculo com a Prefeitura nem com a Câmara.',
    aviso:'Rascunho para confirmação. Gerar, copiar, exportar ou registrar nesta página não protocola automaticamente. Protocolo só depois do envio confirmado e do retorno do número.',
    carimbo_hora_local:carimbo.local,
    carimbo_iso_utc:carimbo.iso,
+   codigo_interno_prado_legis:ultimoCodigoInterno,
+   status_triagem:ultimoCodigoInterno?'NOVO':'não registrada online',
    tipo:v('tipo'),tema:v('tema'),
    triagem_competencia:(comp[v('tema')]||comp['Outro']),
    local:v('local')||'não informado',
@@ -659,9 +671,11 @@ busca.addEventListener('input',render);render();
   return pacote;
  }
  function textoDoPacote(p){
-  const linhas=['PRADO LEGIS + PRADO EM DOCUMENTO — INICIATIVA CIDADÃ INDEPENDENTE',p.vinculo_oficial,'AVISO: '+p.aviso,'Carimbo de hora local: '+p.carimbo_hora_local,'Carimbo ISO (UTC): '+p.carimbo_iso_utc,'Tipo: '+p.tipo,'Tema: '+p.tema,'Triagem de competência: '+p.triagem_competencia,'Local: '+p.local,'Mapa (link/coordenada): '+p.mapa_link_ou_coordenada,'Descrição: '+p.descricao];
+  const linhas=['PRADO LEGIS + PRADO EM DOCUMENTO — INICIATIVA CIDADÃ INDEPENDENTE',p.vinculo_oficial,'AVISO: '+p.aviso,'Carimbo de hora local: '+p.carimbo_hora_local,'Carimbo ISO (UTC): '+p.carimbo_iso_utc];
+  if(p.codigo_interno_prado_legis)linhas.push('Código interno Prado Legis: '+p.codigo_interno_prado_legis+' (fila de triagem; não é protocolo em órgão)');
+  linhas.push('Tipo: '+p.tipo,'Tema: '+p.tema,'Triagem de competência: '+p.triagem_competencia,'Local: '+p.local,'Mapa (link/coordenada): '+p.mapa_link_ou_coordenada,'Descrição: '+p.descricao);
   if(p.gps_exif_foto)linhas.push('GPS extraído da foto (EXIF): '+p.gps_exif_foto);
-  linhas.push('Anexos: '+(p.anexos.length?p.anexos.map(a=>a.nome+' ('+(a.tipo||'arquivo')+(a.tamanho_bytes?', '+a.tamanho_bytes+' bytes':'')+') — anexar no envio').join('; '):'nenhum'));
+  linhas.push('Anexos: '+(p.anexos.length?p.anexos.map(a=>a.nome+' ('+(a.tipo||'arquivo')+(a.tamanho_bytes?', '+a.tamanho_bytes+' bytes':'')+') — '+a.observacao).join('; '):'nenhum'));
   if(p.dados_opcionais.nome)linhas.push('Nome: '+p.dados_opcionais.nome);
   if(p.dados_opcionais.contato_retorno)linhas.push('Contato para retorno: '+p.dados_opcionais.contato_retorno);
   if(p.hash_sha256_do_pacote_sem_hash)linhas.push('Hash SHA-256 do pacote: '+p.hash_sha256_do_pacote_sem_hash);
@@ -679,11 +693,117 @@ busca.addEventListener('input',render);render();
  }
  function nomeArquivo(ext){return 'demanda-prado-legis-'+new Date().toISOString().replace(/[:.]/g,'-')+'.'+ext;}
  document.getElementById('gerar').addEventListener('click',async()=>{await montaResumo();saida.scrollIntoView({behavior:'smooth',block:'center'});});
- document.getElementById('registrarDemanda').addEventListener('click',async()=>{
-  const {texto,pacote}=await montaResumo();
-  try{const salvos=JSON.parse(localStorage.getItem('pradoLegisDemandas')||'[]');salvos.push({data:pacote.carimbo_iso_utc,carimbo_hora_local:pacote.carimbo_hora_local,hash_sha256:pacote.hash_sha256_do_pacote_sem_hash,texto,pacote});localStorage.setItem('pradoLegisDemandas',JSON.stringify(salvos));}catch(e){}
-  registroStatus.innerHTML='Demanda registrada neste aparelho para confirmação. <strong>Ainda não é protocolo e nada foi protocolado automaticamente.</strong> Copie ou exporte o resumo e envie pelo canal indicado pelo gabinete cidadão; o protocolo só existe depois da confirmação e do retorno do número.';
-  saida.scrollIntoView({behavior:'smooth',block:'center'});
+ function gerarCodigoInterno(){
+  const ano=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bahia',year:'numeric'}).format(new Date());
+  const alfabeto='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const bytes=new Uint8Array(6);crypto.getRandomValues(bytes);
+  return 'PL-'+ano+'-'+[...bytes].map(b=>alfabeto[b%alfabeto.length]).join('');
+ }
+ function gerarUuid(){
+  if(crypto.randomUUID)return crypto.randomUUID();
+  const b=new Uint8Array(16);crypto.getRandomValues(b);b[6]=(b[6]&0x0f)|0x40;b[8]=(b[8]&0x3f)|0x80;
+  const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+  return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+ }
+ function competenciaCodigo(temaNome){
+  if(temaNome==='Transparência e documento público')return 'MISTO';
+  if(temaNome==='Água, energia e internet'||temaNome==='Meio ambiente'||temaNome==='Feira e comércio')return 'MISTO';
+  return 'EXECUTIVO';
+ }
+ function orgaoDestino(temaNome){
+  const mapaOrgao={
+   'Saúde':'Secretaria Municipal de Saúde',
+   'Educação':'Secretaria Municipal de Educação',
+   'Mobilidade e trânsito':'Executivo municipal — trânsito e infraestrutura',
+   'Esporte e cultura':'Executivo municipal — turismo, cultura e esporte',
+   'Assistência social':'Secretaria Municipal de Assistência Social',
+   'Feira e comércio':'Executivo municipal — feira, comércio e trânsito',
+   'Meio ambiente':'Executivo municipal — Meio Ambiente e Planejamento',
+   'Água, energia e internet':'Concessionária competente e Executivo municipal',
+   'Zeladoria urbana':'Executivo municipal — obras e zeladoria urbana',
+   'Planejamento e regularização':'Secretaria Municipal de Planejamento e Desenvolvimento Urbano',
+   'Transparência e documento público':'Órgão detentor do documento, conforme competência',
+   'Outro':'A definir na triagem'};
+  return mapaOrgao[temaNome]||mapaOrgao['Outro'];
+ }
+ function cabecalhosSupabase(extra){
+  return Object.assign({'apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+SUPABASE_PUBLISHABLE_KEY},extra||{});
+ }
+ async function enviarMidiaSupabase(codigo,demandaId){
+  if(!midiaFile)return {path:null,tipo:null,erro:null};
+  const tiposPermitidos=['image/jpeg','image/png','image/webp','image/gif','image/heic','image/heif','video/mp4','video/webm','video/quicktime'];
+  if(midiaFile.size>50*1024*1024)return {path:null,tipo:null,erro:'arquivo maior que 50 MB'};
+  if(!tiposPermitidos.includes(midiaFile.type))return {path:null,tipo:null,erro:'formato de arquivo ainda não liberado para envio'};
+  const nomeSeguro=(midiaFile.name||'arquivo').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9._-]+/g,'-').replace(/^-+|-+$/g,'').slice(-100)||'arquivo';
+  const path=codigo+'/'+demandaId+'-'+nomeSeguro;
+  const url=SUPABASE_URL+'/storage/v1/object/'+SUPABASE_BUCKET+'/'+path.split('/').map(encodeURIComponent).join('/');
+  const resposta=await fetch(url,{method:'POST',headers:cabecalhosSupabase({'Content-Type':midiaFile.type,'x-upsert':'false'}),body:midiaFile});
+  if(!resposta.ok)throw new Error('upload HTTP '+resposta.status);
+  return {path:path,tipo:midiaFile.type.startsWith('video/')?'video':'foto',erro:null};
+ }
+ async function inserirSupabase(tabela,registro){
+  const resposta=await fetch(SUPABASE_URL+'/rest/v1/'+tabela,{method:'POST',headers:cabecalhosSupabase({'Content-Type':'application/json','Prefer':'return=minimal'}),body:JSON.stringify(registro)});
+  if(!resposta.ok){
+   let detalhe='';try{detalhe=(await resposta.text()).slice(0,300)}catch(e){}
+   const erro=new Error('HTTP '+resposta.status+(detalhe?' — '+detalhe:''));erro.status=resposta.status;throw erro;
+  }
+ }
+ document.getElementById('registrarDemanda').addEventListener('click',async(event)=>{
+  const botao=event.currentTarget;
+  const descricao=document.getElementById('descricao').value.trim();
+  if(descricao.length<3){
+   registroStatus.innerHTML='<strong>Descreva o problema, a proposta, a crítica ou a sugestão antes de registrar.</strong>';
+   document.getElementById('descricao').focus();return;
+  }
+  if(descricao.length>4500){
+   registroStatus.innerHTML='<strong>Resumo muito longo para esta fase:</strong> reduza a descrição para até 4.500 caracteres e exporte o texto completo se precisar.';
+   document.getElementById('descricao').focus();return;
+  }
+  botao.disabled=true;const textoBotao=botao.textContent;botao.textContent='Registrando…';
+  registroStatus.textContent='Enviando para a fila privada de triagem…';
+  let codigo=gerarCodigoInterno();
+  const demandaId=gerarUuid();
+  let midia={path:null,tipo:null,erro:null};
+  try{
+   try{midia=await enviarMidiaSupabase(codigo,demandaId);}
+   catch(e){midia={path:null,tipo:null,erro:'envio do arquivo não liberado ou indisponível'};}
+   if(fotoMeta)fotoMeta.envio_status=midia.path?'enviado':'nao_enviado';
+   const v=id=>document.getElementById(id).value.trim();
+   const coords=coordsDoTexto(v('mapa'))||coordsDoTexto(fotoGPS)||coordsDoTexto(v('local'));
+   const localInformado=v('local');
+   const endereco=localInformado&&!/^Coordenada GPS:/i.test(localInformado)?localInformado.slice(0,500):null;
+   let descricaoBanco=descricao;
+   if(v('mapa')&&!coords)descricaoBanco+='\n\n[Link de mapa informado: '+v('mapa').slice(0,300)+']';
+   if(midiaFile&&!midia.path)descricaoBanco+='\n\n[Anexo não enviado pelo site: '+(midiaFile.name||'arquivo')+' — '+(midia.erro||'manter o arquivo original')+'.]';
+   descricaoBanco=descricaoBanco.slice(0,5000);
+   const registro={
+    id:demandaId,codigo:codigo,status:'NOVO',tipo:v('tipo'),tema:v('tema'),
+    competencia:competenciaCodigo(v('tema')),orgao_destino:orgaoDestino(v('tema')),
+    descricao_usuario:descricaoBanco,
+    latitude:coords?coords.lat:null,longitude:coords?coords.lng:null,
+    endereco_resolvido:endereco,midia_path:midia.path,midia_tipo:midia.tipo,
+    publicar_vitrine:false
+   };
+   let inseriu=false,ultimoErro=null;
+   for(let tentativa=0;tentativa<3&&!inseriu;tentativa++){
+    try{registro.codigo=codigo;await inserirSupabase('demandas',registro);inseriu=true;}
+    catch(e){ultimoErro=e;if(e.status===409&&tentativa<2){codigo=gerarCodigoInterno();if(midiaFile&&midia.path){try{midia=await enviarMidiaSupabase(codigo,demandaId);}catch(_e){midia={path:null,tipo:null,erro:'envio do arquivo não liberado ou indisponível'};descricaoBanco=(descricaoBanco+'\n\n[Anexo não enviado pelo site: '+(midiaFile.name||'arquivo')+' — manter o arquivo original.]').slice(0,5000);registro.descricao_usuario=descricaoBanco;if(fotoMeta)fotoMeta.envio_status='nao_enviado';}registro.midia_path=midia.path;registro.midia_tipo=midia.tipo;}continue;}throw e;}
+   }
+   ultimoCodigoInterno=codigo;
+   try{
+    await inserirSupabase('movimentacoes',{demanda_id:demandaId,evento:'RECEBIDO',detalhe:'Demanda registrada pelo site e aguardando triagem. Registro interno; não é protocolo em órgão público.',fonte_url:location.href.split('#')[0]});
+   }catch(e){}
+   const {texto,pacote}=await montaResumo();
+   try{const salvos=JSON.parse(localStorage.getItem('pradoLegisDemandas')||'[]');salvos.push({data:pacote.carimbo_iso_utc,carimbo_hora_local:pacote.carimbo_hora_local,codigo_interno:codigo,hash_sha256:pacote.hash_sha256_do_pacote_sem_hash,texto,pacote});localStorage.setItem('pradoLegisDemandas',JSON.stringify(salvos));}catch(e){}
+   registroStatus.innerHTML='Demanda registrada na fila de triagem. <strong>Código interno: '+codigo+'.</strong> Status inicial: NOVO.'+(midiaFile?(midia.path?' Foto/vídeo enviado ao armazenamento privado.':' <strong>O arquivo não foi enviado</strong> ('+(midia.erro||'indisponível')+'); guarde o original.'):'')+' <strong>Ainda não é protocolo em Prefeitura, Câmara ou qualquer órgão.</strong> Protocolo só depois da confirmação e do retorno do número.';
+   saida.scrollIntoView({behavior:'smooth',block:'center'});
+  }catch(e){
+   ultimoCodigoInterno=null;
+   const {texto,pacote}=await montaResumo();
+   try{const salvos=JSON.parse(localStorage.getItem('pradoLegisDemandas')||'[]');salvos.push({data:pacote.carimbo_iso_utc,carimbo_hora_local:pacote.carimbo_hora_local,hash_sha256:pacote.hash_sha256_do_pacote_sem_hash,texto,pacote,erro_registro_online:String(e&&e.message||e)});localStorage.setItem('pradoLegisDemandas',JSON.stringify(salvos));}catch(_e){}
+   registroStatus.innerHTML='<strong>Não consegui registrar online agora.</strong> O resumo ficou guardado neste aparelho para copiar ou exportar. <strong>Nada foi protocolado automaticamente.</strong>';
+   saida.scrollIntoView({behavior:'smooth',block:'center'});
+  }finally{botao.disabled=false;botao.textContent=textoBotao;}
  });
  copiar.addEventListener('click',async()=>{if(!saida.textContent)await montaResumo();try{await navigator.clipboard.writeText(saida.textContent);copiar.textContent='Copiado ✓'}catch(e){copiar.textContent='Selecione e copie o resumo'}});
  document.getElementById('exportarJson').addEventListener('click',async()=>{
@@ -696,6 +816,7 @@ busca.addEventListener('input',render);render();
   baixaArquivo(nomeArquivo('txt'),texto,'text/plain;charset=utf-8');
   registroStatus.innerHTML='Texto exportado para guardar ou imprimir em PDF. <strong>Exportar não protocola automaticamente.</strong>';
  });
+ ['tipo','tema','local','mapa','descricao'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{ultimoCodigoInterno=null;}));
  document.querySelectorAll('.frente').forEach(btn=>btn.addEventListener('click',()=>{
   const nome=btn.dataset.tema;tema.value=nome;atualizaComp();
   if(window.abrirPauta){abrirPauta('<span class="tag">Frente cidadã</span><h2 id="pautaTitulo">'+btn.textContent+'</h2><p class="resumo" style="margin-top:16px">'+(comp[nome]||comp['Outro'])+'</p><p class="hint">Iniciativa cidadã independente, sem vínculo com a Prefeitura nem com a Câmara. Protocolo só depois da confirmação.</p><div class="hero-actions"><button class="btn btn-red" type="button" onclick="registrarNaFrente(\''+nome.replace(/'/g,"\\'")+'\')">Registrar nesta frente</button><a class="btn btn-ghost" href="#protocoladas" onclick="document.getElementById(\'pautaOverlay\').classList.remove(\'open\');document.body.style.overflow=\'\'">Ver protocoladas</a></div>');}
