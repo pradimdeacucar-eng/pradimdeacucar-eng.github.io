@@ -276,8 +276,8 @@ footer b{color:var(--muted)}
   <div class="stats">
     <div class="stat"><b>8</b><span>documentos resumidos e com fonte</span></div>
     <div class="stat"><b>12</b><span>frentes protocoladas acompanhadas abaixo</span></div>
-    <div class="stat"><b>R$ 12,18 mi</b><span>contrato vigente na Prefeitura, excluído no PNCP</span></div>
-    <div class="stat"><b>R$ 29,44 mi</b><span>dívida previdenciária parcelada do município</span></div>
+    <div class="stat"><b>R$ 12,18 mi</b><span>Contrato nº 114/2026 vigente na Prefeitura, excluído no PNCP<br><small>Data de corte: conferência em 18/12/2026</small><br><a href="https://lai.acessoinformacao.com.br/entidades/ba/prado/contratos" target="_blank" rel="noopener" style="color:var(--cyan);font-weight:800">Conferir na fonte oficial ↗</a></span></div>
+    <div class="stat"><b>R$ 29,44 mi</b><span>dívida previdenciária parcelada do município<br><small>Data de corte: RGF Anexo 02, 2º quadrimestre de 2026</small><br><a href="https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2002&co_esfera=M&co_poder=E&id_ente=2925501" target="_blank" rel="noopener" style="color:var(--cyan);font-weight:800">Conferir no SICONFI/Tesouro ↗</a></span></div>
     <div class="stat"><b>0</b><span>boato: só entra o que o documento prova</span></div>
   </div>
 </div></header>
@@ -324,7 +324,8 @@ footer b{color:var(--muted)}
 <label for="contato">Telefone ou e-mail (opcional)</label><input id="contato" placeholder="Pode deixar em branco" autocomplete="tel">
 <p class="hint">Sem preencher, nenhum dado pessoal entra no resumo. Nome e contato nunca são publicados na vitrine.</p></details>
 <div class="notice"><strong>Iniciativa cidadã independente:</strong> sem vínculo com a Prefeitura nem com a Câmara. <strong>Limite desta fase:</strong> registrar aqui gera e guarda o resumo neste aparelho para confirmação e envio pelo canal indicado; nada é protocolado automaticamente. Protocolo só depois da confirmação.</div>
-<div class="hero-actions"><button class="btn btn-red" id="registrarDemanda" type="button">Registrar demanda</button><button class="btn btn-ghost" id="gerar" type="button">Gerar resumo para confirmar</button><button class="btn btn-ghost" id="copiar" type="button" disabled>Copiar resumo</button></div><p class="hint" id="registroStatus" aria-live="polite"></p>
+<div class="notice" style="margin-top:14px"><strong>Aviso:</strong> gerar, copiar, exportar ou registrar nesta página <strong>não protocola automaticamente</strong> em Prefeitura, Câmara ou qualquer órgão. É rascunho para confirmação. Protocolo só existe depois do envio confirmado e do retorno do número.</div>
+<div class="hero-actions"><button class="btn btn-red" id="registrarDemanda" type="button">Registrar demanda</button><button class="btn btn-ghost" id="gerar" type="button">Gerar resumo para confirmar</button><button class="btn btn-ghost" id="copiar" type="button" disabled>Copiar resumo</button><button class="btn btn-ghost" id="exportarJson" type="button">Exportar JSON</button><button class="btn btn-ghost" id="exportarTexto" type="button">Exportar texto/PDF</button></div><p class="hint">A exportação leva carimbo de hora local (America/Bahia), lista de anexos e hash SHA-256 do pacote, quando o navegador permite. A foto continua como anexo separado para enviar junto.</p><p class="hint" id="registroStatus" aria-live="polite"></p>
 <div class="output" id="saida" aria-live="polite"></div>
 </div>
 <aside>
@@ -436,7 +437,7 @@ const itens=[
  fato:"Extrato no Diário edição 3.094, página 3; aviso na edição 3.127, página 35; valor global de R$ 12.180.931,28; nenhum pagamento localizado até 18/12/2026.",
  lacuna:"Processo PA010/2026 integral, parecer jurídico, memória de cálculo, justificativa dos 20% e motivo da exclusão no PNCP.",
  risco:"Pagar percentual alto sem base pública clara ou executar contrato com publicidade nacional quebrada.",
- link:"https://lai.acessoinformacao.com.br/entidades/ba/prado/dados-abertos",linkTexto:"Dados abertos oficiais da Prefeitura"},
+ link:"https://lai.acessoinformacao.com.br/entidades/ba/prado/contratos",linkTexto:"Portal LAI da Prefeitura — Contratos, conferir Contrato nº 114/2026 (corte 18/12/2026)"},
 {categoria:"Contratos",icone:"🚌",classe:"b-Contratos",destaque:"R$ 14,77 milhões",destaqueSub:"pregão de transporte escolar suspenso por liminar do TCM-BA",
  titulo:"TCM-BA suspendeu pregão de R$ 14,77 milhões do transporte escolar de Prado",
  data:"Diário TCM-BA edição 2.920, 30/10/2026 · conferência em 19/12/2026",orgao:"Prefeitura de Prado / TCM-BA",numero:"Pregão Eletrônico nº 019/2026 · Processo TCM nº 32617e26",
@@ -553,7 +554,7 @@ busca.addEventListener('input',render);render();
  tema.addEventListener('change',atualizaComp);atualizaComp();
  const foto=document.getElementById('foto'),preview=document.getElementById('preview'),box=document.getElementById('photoBox'),fotoStatus=document.getElementById('fotoStatus');
  const mapaInput=document.getElementById('mapa'),mapaFrame=document.getElementById('mapaFrame'),abrirMapa=document.getElementById('abrirMapa'),mapaStatus=document.getElementById('mapaStatus'),localInput=document.getElementById('local');
- let fotoNome='',fotoGPS='';
+ let fotoNome='',fotoGPS='',fotoMeta=null;
  function coordsDoTexto(txt){
   if(!txt)return null;
   let m=txt.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/)||txt.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/)||txt.match(/[?&](?:q|query|ll|center)=(-?\d+(?:\.\d+)?)(?:%2C|,)(-?\d+(?:\.\d+)?)/i)||txt.match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);
@@ -605,13 +606,13 @@ busca.addEventListener('input',render);render();
  }
  async function mostraFoto(file){
   if(!file||!file.type.startsWith('image/'))return;
-  fotoNome=file.name||'foto colada/arrastada';fotoGPS='';
+  fotoNome=file.name||'foto colada/arrastada';fotoGPS='';fotoMeta={nome:fotoNome,tipo:file.type||'imagem',tamanho_bytes:file.size||null,ultima_modificacao:file.lastModified?new Date(file.lastModified).toISOString():null,gps_exif:null};
   preview.src=URL.createObjectURL(file);preview.style.display='block';
   try{const dt=new DataTransfer();dt.items.add(file);foto.files=dt.files}catch(e){}
   fotoStatus.textContent='Foto anexada. Lendo GPS do EXIF, se houver…';
   try{
    const gps=await gpsExif(file);
-   if(gps){fotoGPS=fixaPino(gps.lat,gps.lng,'GPS da foto');fotoStatus.textContent='GPS da foto lido: '+fotoGPS+'. Local, mapa e resumo preenchidos.';}
+   if(gps){fotoGPS=fixaPino(gps.lat,gps.lng,'GPS da foto');if(fotoMeta)fotoMeta.gps_exif=fotoGPS;fotoStatus.textContent='GPS da foto lido: '+fotoGPS+'. Local, mapa e resumo preenchidos.';}
    else fotoStatus.textContent='Foto anexada, sem GPS no EXIF localizado. Marque o local no mapa ou cole a coordenada.';
   }catch(e){fotoStatus.textContent='Foto anexada. Não consegui ler o GPS desta foto; marque o local no mapa ou cole a coordenada.';}
  }
@@ -622,24 +623,79 @@ busca.addEventListener('input',render);render();
  box.addEventListener('drop',e=>mostraFoto(e.dataTransfer.files[0]));
  document.addEventListener('paste',e=>{const item=[...(e.clipboardData||{}).items||[]].find(i=>i.type.startsWith('image/'));if(item){mostraFoto(item.getAsFile());box.scrollIntoView({behavior:'smooth',block:'center'})}});
  const saida=document.getElementById('saida'),copiar=document.getElementById('copiar'),registroStatus=document.getElementById('registroStatus');
- function montaResumo(){
+ function carimboBahia(){const agora=new Date();return {iso:agora.toISOString(),local:new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Bahia',dateStyle:'short',timeStyle:'medium'}).format(agora)+' (America/Bahia)'};}
+ function pacoteDemanda(){
   const v=id=>document.getElementById(id).value.trim();
-  const linhas=['PRADO LEGIS + PRADO EM DOCUMENTO — INICIATIVA CIDADÃ INDEPENDENTE','Sem vínculo com a Prefeitura nem com a Câmara.','Tipo: '+v('tipo'),'Tema: '+v('tema'),'Triagem de competência: '+(comp[v('tema')]||comp['Outro']),'Local: '+(v('local')||'não informado'),'Mapa (link/coordenada): '+(v('mapa')||'não informado'),'Descrição: '+(v('descricao')||'não informada'),'Foto: '+(fotoNome?fotoNome+' (anexar no envio)':'não anexada')];
-  if(fotoGPS)linhas.push('GPS extraído da foto (EXIF): '+fotoGPS);
-  if(v('nome'))linhas.push('Nome: '+v('nome'));
-  if(v('contato'))linhas.push('Contato para retorno: '+v('contato'));
-  linhas.push('','Solicito triagem e encaminhamento pelo instrumento cabível, com protocolo somente após confirmação e retorno do número quando houver.');
-  saida.textContent=linhas.join('\n');saida.style.display='block';copiar.disabled=false;
-  return saida.textContent;
+  const carimbo=carimboBahia();
+  const anexos=fotoMeta?[Object.assign({},fotoMeta,{observacao:'anexar o arquivo da foto no envio; ela não vai embutida neste pacote'})]:[];
+  const pacote={
+   iniciativa:'Prado Legis + Prado em Documento — iniciativa cidadã independente',
+   vinculo_oficial:'Sem vínculo com a Prefeitura nem com a Câmara.',
+   aviso:'Rascunho para confirmação. Gerar, copiar, exportar ou registrar nesta página não protocola automaticamente. Protocolo só depois do envio confirmado e do retorno do número.',
+   carimbo_hora_local:carimbo.local,
+   carimbo_iso_utc:carimbo.iso,
+   tipo:v('tipo'),tema:v('tema'),
+   triagem_competencia:(comp[v('tema')]||comp['Outro']),
+   local:v('local')||'não informado',
+   mapa_link_ou_coordenada:v('mapa')||'não informado',
+   descricao:v('descricao')||'não informada',
+   gps_exif_foto:fotoGPS||null,
+   anexos:anexos,
+   dados_opcionais:{nome:v('nome')||null,contato_retorno:v('contato')||null},
+   solicitacao:'Solicito triagem e encaminhamento pelo instrumento cabível, com protocolo somente após confirmação e retorno do número quando houver.'
+  };
+  return pacote;
  }
- document.getElementById('gerar').addEventListener('click',()=>{montaResumo();saida.scrollIntoView({behavior:'smooth',block:'center'});});
- document.getElementById('registrarDemanda').addEventListener('click',()=>{
-  const texto=montaResumo();
-  try{const salvos=JSON.parse(localStorage.getItem('pradoLegisDemandas')||'[]');salvos.push({data:new Date().toISOString(),texto});localStorage.setItem('pradoLegisDemandas',JSON.stringify(salvos));}catch(e){}
-  registroStatus.innerHTML='Demanda registrada neste aparelho para confirmação. <strong>Ainda não é protocolo.</strong> Copie o resumo e envie pelo canal indicado pelo gabinete cidadão; o protocolo só existe depois da confirmação e do retorno do número.';
+ async function hashPacote(pacote){
+  try{
+   const base=JSON.stringify(pacote);
+   const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(base));
+   return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  }catch(e){return null;}
+ }
+ async function pacoteComHash(){
+  const pacote=pacoteDemanda();
+  pacote.hash_sha256_do_pacote_sem_hash=await hashPacote(pacote);
+  return pacote;
+ }
+ function textoDoPacote(p){
+  const linhas=['PRADO LEGIS + PRADO EM DOCUMENTO — INICIATIVA CIDADÃ INDEPENDENTE',p.vinculo_oficial,'AVISO: '+p.aviso,'Carimbo de hora local: '+p.carimbo_hora_local,'Carimbo ISO (UTC): '+p.carimbo_iso_utc,'Tipo: '+p.tipo,'Tema: '+p.tema,'Triagem de competência: '+p.triagem_competencia,'Local: '+p.local,'Mapa (link/coordenada): '+p.mapa_link_ou_coordenada,'Descrição: '+p.descricao];
+  if(p.gps_exif_foto)linhas.push('GPS extraído da foto (EXIF): '+p.gps_exif_foto);
+  linhas.push('Anexos: '+(p.anexos.length?p.anexos.map(a=>a.nome+' ('+(a.tipo||'arquivo')+(a.tamanho_bytes?', '+a.tamanho_bytes+' bytes':'')+') — anexar no envio').join('; '):'nenhum'));
+  if(p.dados_opcionais.nome)linhas.push('Nome: '+p.dados_opcionais.nome);
+  if(p.dados_opcionais.contato_retorno)linhas.push('Contato para retorno: '+p.dados_opcionais.contato_retorno);
+  if(p.hash_sha256_do_pacote_sem_hash)linhas.push('Hash SHA-256 do pacote: '+p.hash_sha256_do_pacote_sem_hash);
+  linhas.push('',p.solicitacao);
+  return linhas.join('\n');
+ }
+ async function montaResumo(){
+  const pacote=await pacoteComHash();
+  saida.textContent=textoDoPacote(pacote);saida.style.display='block';copiar.disabled=false;
+  return {texto:saida.textContent,pacote};
+ }
+ function baixaArquivo(nome,conteudo,tipo){
+  const blob=new Blob([conteudo],{type:tipo});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+ }
+ function nomeArquivo(ext){return 'demanda-prado-legis-'+new Date().toISOString().replace(/[:.]/g,'-')+'.'+ext;}
+ document.getElementById('gerar').addEventListener('click',async()=>{await montaResumo();saida.scrollIntoView({behavior:'smooth',block:'center'});});
+ document.getElementById('registrarDemanda').addEventListener('click',async()=>{
+  const {texto,pacote}=await montaResumo();
+  try{const salvos=JSON.parse(localStorage.getItem('pradoLegisDemandas')||'[]');salvos.push({data:pacote.carimbo_iso_utc,carimbo_hora_local:pacote.carimbo_hora_local,hash_sha256:pacote.hash_sha256_do_pacote_sem_hash,texto,pacote});localStorage.setItem('pradoLegisDemandas',JSON.stringify(salvos));}catch(e){}
+  registroStatus.innerHTML='Demanda registrada neste aparelho para confirmação. <strong>Ainda não é protocolo e nada foi protocolado automaticamente.</strong> Copie ou exporte o resumo e envie pelo canal indicado pelo gabinete cidadão; o protocolo só existe depois da confirmação e do retorno do número.';
   saida.scrollIntoView({behavior:'smooth',block:'center'});
  });
- copiar.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(saida.textContent);copiar.textContent='Copiado ✓'}catch(e){copiar.textContent='Selecione e copie o resumo'}});
+ copiar.addEventListener('click',async()=>{if(!saida.textContent)await montaResumo();try{await navigator.clipboard.writeText(saida.textContent);copiar.textContent='Copiado ✓'}catch(e){copiar.textContent='Selecione e copie o resumo'}});
+ document.getElementById('exportarJson').addEventListener('click',async()=>{
+  const {pacote}=await montaResumo();
+  baixaArquivo(nomeArquivo('json'),JSON.stringify(pacote,null,2),'application/json;charset=utf-8');
+  registroStatus.innerHTML='JSON exportado com carimbo, anexos e hash. <strong>Exportar não protocola automaticamente.</strong>';
+ });
+ document.getElementById('exportarTexto').addEventListener('click',async()=>{
+  const {texto}=await montaResumo();
+  baixaArquivo(nomeArquivo('txt'),texto,'text/plain;charset=utf-8');
+  registroStatus.innerHTML='Texto exportado para guardar ou imprimir em PDF. <strong>Exportar não protocola automaticamente.</strong>';
+ });
  document.querySelectorAll('.frente').forEach(btn=>btn.addEventListener('click',()=>{
   const nome=btn.dataset.tema;tema.value=nome;atualizaComp();
   if(window.abrirPauta){abrirPauta('<span class="tag">Frente cidadã</span><h2 id="pautaTitulo">'+btn.textContent+'</h2><p class="resumo" style="margin-top:16px">'+(comp[nome]||comp['Outro'])+'</p><p class="hint">Iniciativa cidadã independente, sem vínculo com a Prefeitura nem com a Câmara. Protocolo só depois da confirmação.</p><div class="hero-actions"><button class="btn btn-red" type="button" onclick="registrarNaFrente(\''+nome.replace(/'/g,"\\'")+'\')">Registrar nesta frente</button><a class="btn btn-ghost" href="#protocoladas" onclick="document.getElementById(\'pautaOverlay\').classList.remove(\'open\');document.body.style.overflow=\'\'">Ver protocoladas</a></div>');}
